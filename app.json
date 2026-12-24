@@ -1,0 +1,85 @@
+{
+  "slug": "espiritualia",
+  "name": "EspiritualIA",
+  "tagline": "Laboratorio de práctica del Acompañamiento Espiritual",
+  "eyebrow": "Acompañamiento Espiritual · Acción Pastoral · PUCE TEC",
+  "h1": "Aprende a acompañar *antes de sentarte frente a alguien*",
+  "lede": "Construye tu glosario, distingue consolación de desolación, conduce entrevistas simuladas y diseña tu propia experiencia. Cada idea remite a la bibliografía de la asignatura.",
+  "logo_icon": "flame",
+  "ia": true,
+  "lang": "es",
+  "langs": [
+    "es",
+    "en",
+    "pt",
+    "eu"
+  ],
+  "modules": [
+    "00-utils",
+    "10-persist",
+    "20-providers",
+    "30-verify",
+    "60-nav",
+    "65-i18n",
+    "70-report"
+  ],
+  "app_js": [
+    "i18n.js",
+    "fuentes.js",
+    "glosario.js",
+    "discernir.js",
+    "casos.js",
+    "banco.js",
+    "motor.js",
+    "ui.js"
+  ],
+  "i18n": {
+    "en": {
+      "title": "EspiritualIA · Practice laboratory for Spiritual Accompaniment",
+      "eyebrow": "Spiritual Accompaniment · Pastoral Action · PUCE TEC",
+      "h1": "Learn to accompany *before you sit down with someone*",
+      "lede": "Build your glossary, tell consolation from desolation, lead simulated conversations and design your own experience. Every idea points to the course bibliography."
+    },
+    "pt": {
+      "title": "EspiritualIA · Laboratório de prática do Acompanhamento Espiritual",
+      "eyebrow": "Acompanhamento Espiritual · Ação Pastoral · PUCE TEC",
+      "h1": "Aprenda a acompanhar *antes de se sentar diante de alguém*",
+      "lede": "Construa o seu glossário, distinga consolação de desolação, conduza entrevistas simuladas e desenhe a sua própria experiência. Cada ideia remete para a bibliografia da disciplina."
+    },
+    "eu": {
+      "title": "EspiritualIA · Laguntza espirituala praktikatzeko laborategia",
+      "eyebrow": "Laguntza Espirituala · Ekintza Pastorala · PUCE TEC",
+      "h1": "Ikasi laguntzen *norbaiten aurrean eseri baino lehen*",
+      "lede": "Eraiki zure glosarioa, bereizi kontsolamendua eta desolazioa, gidatu elkarrizketa simulatuak eta diseinatu zure esperientzia. Ideia bakoitzak ikasgaiaren bibliografiara garamatza."
+    }
+  },
+  "authors": [
+    {
+      "name": "Dolores Margarita Alvarez Solano",
+      "given": "Dolores Margarita",
+      "family": "Alvarez Solano",
+      "orcid": "0009-0007-5145-0887",
+      "affiliation": "Pontificia Universidad Católica del Ecuador - PUCE"
+    },
+    {
+      "name": "Fernando Borrás Rocher",
+      "given": "Fernando",
+      "family": "Borrás Rocher",
+      "orcid": "0000-0002-5519-4573",
+      "affiliation": "Universidad Miguel Hernández de Elche"
+    }
+  ],
+  "idea_credit": "A partir de la idea y la versión 1.0 de EspiritualIA, de Dolores Margarita Alvarez Solano, para su asignatura Acompañamiento Espiritual.",
+  "catalog": {
+    "cat": "doc",
+    "icon": "ti-flame",
+    "sub_es": "Práctica del Acompañamiento Espiritual",
+    "sub_en": "Spiritual Accompaniment practice",
+    "desc_es": "Laboratorio para la asignatura Acompañamiento Espiritual (PUCE TEC): glosario que construye el estudiante, mapa de conceptos, discernimiento con las reglas ignacianas, entrevistas simuladas ramificadas, señales de alerta, diseño de una experiencia con la rúbrica del sílabo y práctica adaptativa. Cada contenido indica su fuente en la bibliografía de la asignatura. Funciona sin clave ni conexión; con clave propia de IA permite entrevistas libres con una persona ficticia, y el código comprueba las citas del feedback. La IA no pone nota. En español, inglés, portugués y euskera.",
+    "desc_en": "Laboratory for the course Spiritual Accompaniment (PUCE TEC): student-built glossary, concept map, discernment with the Ignatian rules, branching simulated conversations, warning signs, design of an experience with the syllabus rubric and adaptive practice. Every item states its source in the course bibliography. Works without a key or connection; with your own AI key it allows free conversations with a fictional person, and the code checks the quotes in the feedback. The AI gives no marks. In Spanish, English, Portuguese and Basque.",
+    "tit_es": "Acción Pastoral · Teología",
+    "tit_en": "Pastoral Action · Theology",
+    "comp_es": "escucha · discernimiento · ética del acompañamiento",
+    "comp_en": "listening · discernment · ethics of accompaniment"
+  }
+}
