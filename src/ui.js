@@ -8,14 +8,15 @@ const GLOS = [
   ['¿De dónde salen los contenidos?', 'Solo de la bibliografía del sílabo que se pudo consultar en línea. Cada explicación indica su fuente. La redacción es una síntesis hecha con IA que el profesorado debe validar.'],
   ['¿Cómo se elige la siguiente pregunta?', 'Empieza por una de cada resultado de aprendizaje. Después vuelve sobre lo que fallaste y dedica más tiempo a lo que dominas menos.'],
   ['¿Qué es el dominio?', 'Una estimación de la probabilidad de acertar una pregunta de dificultad media. Baja si pasan días sin practicar. No es una nota.'],
+  ['Hablar con la persona', 'Pulsa el micrófono, habla y calla: tu frase se envía sola y la persona te contesta en voz alta. La app no guarda el audio, solo el texto. Si no puedes hablar, puedes escribir.'],
   ['Evidencia en la que se basa', 'Práctica de recuperación: Roediger y Karpicke (2006), doi:10.1111/j.1467-9280.2006.01693.x. Espaciado: Cepeda et al. (2006), doi:10.1037/0033-2909.132.3.354. Intercalado: Rohrer y Taylor (2007), doi:10.1007/s11251-007-9015-8.'],
-  ['Privacidad', 'Todo se guarda en este navegador. Solo sale algo si usas la IA, y antes ves una muestra. No escribas datos ni confidencias de personas reales.']
+  ['Privacidad', 'Todo se guarda en este navegador. Solo sale algo si usas la IA, y antes ves una muestra, o si usas el micrófono: en Chrome y Edge el audio puede pasar por servidores de Google o Microsoft. No des datos ni confidencias de personas reales.']
 ];
 const KEYP = () => 'v2';
-const VACIO = () => ({ev: [], seud: 'E-' + Array.from(crypto.getRandomValues(new Uint8Array(3))).map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase(), resp: null, sel: null, conf: null, pick: null, ia: {}, glo: {}, prop: [], ter: 'acompanamiento', mapa: [], pos: {}, tab: 0, rel: {}, ri: 0, lin: {}, ale: {}, juego: null, hist: {}, libre: null, dis: {}, rub: {}});
+const VACIO = () => ({ev: [], seud: 'E-' + Array.from(crypto.getRandomValues(new Uint8Array(3))).map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase(), resp: null, sel: null, conf: null, pick: null, ia: {}, glo: {}, prop: [], ter: 'acompanamiento', mapa: [], pos: {}, tab: 0, rel: {}, ri: 0, lin: {}, ale: {}, juego: null, hist: {}, libre: null, dis: {}, rub: {}, voz: true, habla: true, trans: false});
 let S = VACIO(), ENVIO_OK = false, ANA = null, ocupado = false;
 let CURR = currDe('es');
-window.addEventListener('langchange', () => { CURR = currDe(LANG); });
+window.addEventListener('langchange', () => { callaVoz(); CURR = currDe(LANG); });
 const itemDe = id => CURR.items.find(i => i.id === id);
 const pct = x => x == null ? '—' : Math.round(x * 100) + ' %';
 const btn = (txt, data, cls = 'btn-ghost', ic = '') => `<button class="btn ${cls}" type="button" ${data}>${ic ? ico(ic) : ''}<span>${esc(txt)}</span></button>`;
@@ -23,6 +24,7 @@ const caja = (cls, tit, cuerpo, src) => `<div class="es-fb ${cls}" role="status"
 const mira = id => { const e = $(id); if (e) { e.setAttribute('tabindex', '-1'); e.focus({preventScroll: true}); const r = e.getBoundingClientRect(); if (r.top < 90 || r.top > innerHeight - 220) scrollTo({top: scrollY + r.top - 110, behavior: 'smooth'}); } };
 /* un solo despachador: data-a="acción" data-v="valor" */
 const ACC = {};
+const goBase = go; go = i => { callaVoz(); goBase(i); };
 document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && !b.disabled && ACC[b.dataset.a]) ACC[b.dataset.a](b.dataset.v, b); });
 
 /* ── 0 · inicio ── */
@@ -150,16 +152,20 @@ function pintaEntrevista() {
   const box = $('entBox');
   if (S.libre) return pintaLibre(box);
   if (!S.juego) {
-    box.innerHTML = `<div class="es-casos">${CASOS.map(c => { const h = S.hist[c.id]; return `<article class="card es-caso" style="--c:${c.color}">${cara(c, h ? h.g : [50, 50, 50, 50])}<h3>${esc(L(c.tit))}</h3><p>${esc(L(c.per))}</p><p class="help">${esc(c.ra)}${h ? ' · ' + esc(t('Hecho {0} veces', h.n)) : ''}</p><div class="actions">${btn(h ? t('Repetir la entrevista') : t('Empezar la entrevista'), `data-a="caso" data-v="${c.id}"`, 'btn-primary')}${btn(t('Conversar con IA'), `data-a="libre" data-v="${c.id}"`, 'btn-ghost', 'sparkles')}</div></article>`; }).join('')}</div><p class="help">${esc(t('Personas ficticias. Si algo de estas historias te remueve, para y habla con alguien de confianza.'))}</p>`; return;
+    box.innerHTML = `<div class="es-casos">${CASOS.map(c => { const h = S.hist[c.id]; return `<article class="card es-caso" style="--c:${c.color}">${cara(c, h ? h.g : [50, 50, 50, 50])}<h3>${esc(L(c.tit))}</h3><p>${esc(L(c.per))}</p><p class="help">${esc(c.ra)}${h ? ' · ' + esc(t('Hecho {0} veces', h.n)) : ''}</p><div class="actions">${btn(h ? t('Repetir la entrevista') : t('Empezar la entrevista'), `data-a="caso" data-v="${c.id}"`, 'btn-primary')}${btn(t('Conversar con voz (IA)'), `data-a="libre" data-v="${c.id}"`, 'btn-ghost', 'mic')}</div></article>`; }).join('')}</div><p class="help">${esc(t('Personas ficticias. Si algo de estas historias te remueve, para y habla con alguien de confianza.'))}</p>`; return;
   }
   const j = S.juego, {c, n, g} = partida(j), prev = j.ver ? partida({id: j.id, log: j.log.slice(0, -1)}) : null;
   if (n === null && !j.ver) return pintaFin(box, j, c, g);
   const nodo = c.nodos[prev ? prev.n : n], ult = prev ? nodo.ops[j.log.at(-1)] : null;
-  box.innerHTML = `<div class="card es-escena">${cara(c, g)}<div class="es-dice"><p class="es-boc" lang="${LANG}">${esc(L(nodo.d))}</p>
+  box.innerHTML = `<div class="card es-escena">${cara(c, g)}<div class="es-dice"><p class="es-boc" lang="${LANG}">${esc(L(nodo.d))} <button type="button" class="es-x" data-a="oir" aria-label="${esc(t('Escuchar'))}">${ico('volume')}</button></p>
     ${ult ? `<p class="es-boc yo">${esc(L(ult.tx))}</p>${caja(['no', 'med', 'ok'][ult.q], t(['Esto ha hecho daño', 'Se puede mejorar', 'Buena intervención'][ult.q]), L(ult.w), ult.src)}<div class="actions">${btn(n === null ? t('Ver el recorrido') : t('Seguir'), 'data-a="sigue"', 'btn-primary')}</div>`
-      : `<p class="es-cap">${esc(t('¿Qué le dices?'))}</p><div class="es-ops">${baraja(nodo.ops.length, c.id + n).map(k => `<button type="button" class="es-op" data-a="dice" data-v="${k}">${esc(L(nodo.ops[k].tx))}</button>`).join('')}</div>`}</div>${medidas(g)}</div>
-    <div class="actions">${btn(t('Salir de la entrevista'), 'data-a="salir"', 'btn-ghost btn-sm', 'left')}</div>`;
+      : `<p class="es-cap">${esc(t('¿Qué le dices?'))}</p><div class="es-ops">${baraja(nodo.ops.length, c.id + n).map(k => `<button type="button" class="es-op" data-a="dice" data-v="${k}">${esc(L(nodo.ops[k].tx))}</button>`).join('')}</div>${SR ? `<p class="es-cap">${esc(t('O dilo en voz alta'))}</p>${micHtml('diceVoz')}${avisoVoz()}` : ''}`}</div>${medidas(g)}</div>
+    <div class="actions">${btn(t('Salir de la entrevista'), 'data-a="salir"', 'btn-ghost btn-sm', 'left')}${hablaHtml()}</div>`;
+  enlazaHabla();
 }
+const dichoAhora = () => { const j = S.juego, {c, n} = partida(j.ver ? {id: j.id, log: j.log.slice(0, -1)} : j); return n === null ? '' : L(c.nodos[n].d); };
+ACC.oir = () => habla(dichoAhora(), S.juego.id, true);
+ACC.diceVoz = () => { const j = S.juego, {c, n} = partida(j), ops = c.nodos[n].ops; oye(tx => { const k = cualDice(tx, ops.map(o => L(o.tx))); if (k < 0) return estadoVoz(t('He oído «{0}» y no sé cuál de las respuestas es. Repítela o púlsala.', tx)); ACC.dice(k); }); };
 function pintaFin(box, j, c, g) {
   let n = c.ini; const pasos = j.log.map(k => { const nd = c.nodos[n], o = nd.ops[k]; n = o.n; return {nd, o, mejor: nd.ops.find(x => x.q === 2)}; }), b = pasos.filter(p => p.o.q === 2).length;
   box.innerHTML = `<div class="card es-escena">${cara(c, g)}<div class="es-dice"><h3>${esc(t('Así ha ido el encuentro con {0}', L(c.nom)))}</h3><p>${esc(t('{0} de {1} intervenciones ayudaron de verdad. Los indicadores son orientativos: no son una nota.', b, pasos.length))}</p></div>${medidas(g)}</div>
@@ -168,36 +174,48 @@ function pintaFin(box, j, c, g) {
     <div class="actions">${btn(t('Probar otro camino'), `data-a="caso" data-v="${c.id}"`, 'btn-primary', 'refresh')}${btn(t('Elegir otra persona'), 'data-a="salir"')}${btn(t('Descargar en Word'), 'data-a="entWord"', 'btn-word', 'doc')}</div></div>`;
   $('refl').oninput = e => { S.hist[c.id].nota = e.target.value; guarda(); };
 }
-ACC.caso = v => { S.juego = {id: v, log: [], ver: false}; guarda(); pintaEntrevista(); mira('entBox'); };
-ACC.dice = v => { const j = S.juego; j.log.push(+v); j.ver = true; guarda(); pintaEntrevista(); };
-ACC.sigue = () => { const j = S.juego; j.ver = false; const p = partida(j); if (p.n === null) { const h = S.hist[j.id] || {n: 0}; S.hist[j.id] = {...h, n: h.n + 1, g: p.g, log: j.log}; } guarda(); pintaEntrevista(); mira('entBox'); };
-ACC.salir = () => { S.juego = null; S.libre = null; guarda(); pintaEntrevista(); mira('entBox'); };
+ACC.caso = v => { callaVoz(); S.juego = {id: v, log: [], ver: false}; guarda(); pintaEntrevista(); mira('entBox'); habla(dichoAhora(), v); };
+ACC.dice = v => { callaVoz(); const j = S.juego; j.log.push(+v); j.ver = true; guarda(); pintaEntrevista(); };
+ACC.sigue = () => { const j = S.juego; j.ver = false; const p = partida(j); if (p.n === null) { const h = S.hist[j.id] || {n: 0}; S.hist[j.id] = {...h, n: h.n + 1, g: p.g, log: j.log}; } guarda(); pintaEntrevista(); mira('entBox'); const d = dichoAhora(); if (d) habla(d, j.id); };
+ACC.salir = () => { callaVoz(); S.juego = null; S.libre = null; guarda(); pintaEntrevista(); mira('entBox'); };
 ACC.entWord = async () => { const j = S.juego, c = casoDe(j.id); let n = c.ini; const m = j.log.map(k => { const nd = c.nodos[n], o = nd.ops[k]; n = o.n; return `**${L(c.nom)}:** ${L(nd.d)}\n\n**${t('Yo')}:** ${L(o.tx)}\n\n*${L(o.w)} (${cita(o.src)})*`; }).join('\n\n'); dl('entrevista.docx', await wordDeMarkdown(`${m}\n\n## ${t('Mi reflexión')}\n${S.hist[c.id]?.nota || '—'}`, {titulo: L(c.tit), subtitulo: L(c.per), pie: t('Persona ficticia. Ejercicio de práctica de {0}.', APP_NAME)})); };
 
 /* conversación libre con IA: la IA hace de persona acompañada; después propone comentarios y el código comprueba cada cita */
 const PRIN = {presupuesto: 'entender antes de corregir', escucha: 'escucha receptiva y preguntas sencillas', acompanada: 'respetar la libertad de decidir', desolacion: 'reconocer oscuridad e inquietud', reglas: 'no mudar lo decidido en desolación; mirar todo el curso de los pensamientos', contratransferencia: 'no alimentar la dependencia', abuso: 'no usar a Dios para imponerse', derivacion: 'orientar a un profesional sin diagnosticar'};
 function pintaLibre(box) {
-  const l = S.libre, c = casoDe(l.id), n = l.tu.filter(x => x.r === 'yo').length;
+  const l = S.libre, c = casoDe(l.id), porVoz = S.voz && !!SR, n = l.tu.filter(x => x.r === 'yo').length;
   box.innerHTML = `<div class="card es-chat"><div class="es-chc">${cara(c, [60, 60, 60, 60])}<div><h3>${esc(L(c.tit))}</h3><p class="help">${esc(t('Una IA interpreta a esta persona ficticia. Puede equivocarse. No escribas datos de personas reales.'))}</p></div></div>
-    <div class="es-hilo" id="hilo" role="log" aria-label="${esc(t('Conversación'))}" tabindex="0">${l.tu.map(x => `<p class="es-boc ${x.r === 'yo' ? 'yo' : ''}">${esc(x.tx)}</p>`).join('')}</div>
-    ${l.fb ? '' : `<div class="field"><label for="lTx">${esc(t('Tu intervención'))}</label><textarea id="lTx" rows="3" maxlength="900"></textarea></div>`}
-    <div class="actions">${l.fb ? btn(t('Empezar de nuevo'), `data-a="libre" data-v="${c.id}"`, 'btn-primary', 'refresh') : btn(t('Decírselo'), 'data-a="envia"', 'btn-primary', 'chat') + (n >= 3 ? btn(t('Terminar y revisar'), 'data-a="revisa"', 'btn-ghost', 'eye') : '')}${btn(t('Salir'), 'data-a="salir"')}</div><p class="help" id="lEst" role="status">${!l.fb && n < 3 ? esc(t('Podrás revisar la conversación después de tres intervenciones tuyas.')) : ''}</p></div>
+    ${l.fb ? '' : porVoz ? micHtml('hablaLibre') : `<div class="field"><label for="lTx">${esc(t('Tu intervención'))}</label><textarea id="lTx" rows="3" maxlength="900">${esc(l.bor || '')}</textarea></div>`}
+    ${!l.fb && porVoz && l.bor ? `<p class="es-boc yo">${esc(l.bor)}</p>` : ''}
+    <div class="actions">${l.fb ? btn(t('Empezar de nuevo'), `data-a="libre" data-v="${c.id}"`, 'btn-primary', 'refresh') : (porVoz ? (l.bor ? btn(t('Enviar otra vez'), 'data-a="reenvia"', 'btn-primary') : '') : btn(t('Decírselo'), 'data-a="envia"', 'btn-primary', 'chat')) + btn(t('Volver a oír'), 'data-a="oirLibre"', 'btn-ghost', 'volume') + (n >= 3 ? btn(t('Terminar y revisar'), 'data-a="revisa"', 'btn-ghost', 'eye') : '')}${!l.fb && SR ? btn(porVoz ? t('Prefiero escribir') : t('Prefiero hablar'), 'data-a="modoVoz"') : ''}${btn(t('Salir'), 'data-a="salir"')}</div><p class="help" id="lEst" role="status">${!l.fb && n < 3 ? esc(t('Podrás revisar la conversación después de tres intervenciones tuyas.')) : ''}</p>
+    ${!SR && !l.fb ? `<p class="help">${esc(t('Tu navegador no transcribe la voz. Prueba con Chrome, Edge o Safari, o escribe.'))}</p>` : porVoz && !l.fb ? avisoVoz() : ''}${l.fb ? '' : hablaHtml()}
+    <details class="es-trans" id="trans" ${S.trans || !porVoz || l.fb ? 'open' : ''}><summary>${esc(t('Transcripción'))}</summary><div class="es-hilo" id="hilo" role="log" aria-label="${esc(t('Conversación'))}" tabindex="0">${l.tu.map(x => `<p class="es-boc ${x.r === 'yo' ? 'yo' : ''}">${esc(x.tx)}</p>`).join('')}</div></details></div>
     ${l.fb ? `<div class="card"><h3>${esc(t('Revisión de tu conversación'))}</h3><p class="help">${esc(t('Propuesta de la IA, sin nota. El código ha comprobado que cada cita aparece en lo que escribiste y ha descartado {0}. Contrástala con tu profesorado.', l.fb.desc))}</p>${['ayudo', 'probar'].map(k => `<p class="es-cap">${esc(t(k === 'ayudo' ? 'Lo que ayudó' : 'Lo que puedes probar'))}</p>${l.fb[k].map(x => `<div class="es-fb ${k === 'ayudo' ? 'ok' : 'med'}"><blockquote>«${esc(x.cita)}»</blockquote><p>${esc(x.texto)}</p><p class="es-de">${esc(t('Para contrastar:'))} ${esc(L(TERMINOS.find(y => y.id === x.principio).g))} · ${citaHtml(TERMINOS.find(y => y.id === x.principio).src)}</p></div>`).join('') || `<p class="empty">${esc(t('Nada con una cita comprobada.'))}</p>`}`).join('')}</div>` : ''}`;
-  const h = $('hilo'); h.scrollTop = h.scrollHeight;
+  const h = $('hilo'); h.scrollTop = h.scrollHeight; enlazaHabla(); pintaMic();
+  $('trans').querySelector('summary').onclick = () => { S.trans = !$('trans').open; guarda(); };
 }
-ACC.libre = v => { if (!pideClave()) return; const c = casoDe(v); S.juego = null; S.libre = {id: v, tu: [{r: 'ella', tx: L(c.nodos[c.ini].d)}], fb: null}; guarda(); pintaEntrevista(); mira('entBox'); };
+ACC.libre = v => { if (!pideClave()) return; callaVoz(); const c = casoDe(v); S.juego = null; S.libre = {id: v, tu: [{r: 'ella', tx: L(c.nodos[c.ini].d)}], fb: null}; guarda(); pintaEntrevista(); mira('entBox'); diceElla(); };
+/* si no puede sonar, se abre la transcripción para que nadie se quede sin respuesta */
+const diceElla = (forzar = false) => { const l = S.libre, u = l.tu.filter(x => x.r === 'ella').at(-1); if (!habla(u.tx, l.id, forzar)) $('trans').open = true; };
+ACC.oirLibre = () => diceElla(true);
+ACC.modoVoz = () => { callaVoz(); S.voz = !S.voz; guarda(); pintaEntrevista(); };
+ACC.hablaLibre = () => { if (!ocupado) oye(tx => dile(tx)); };
+ACC.reenvia = () => dile(S.libre.bor);
 const hiloTx = l => l.tu.map(x => `${x.r === 'yo' ? 'ACOMPAÑANTE' : 'PERSONA'}: ${x.tx}`).join('\n');
-async function conIA(fn, txt, masks) { if (ocupado || !pideClave() || !(await pideEnvio(txt, masks))) return; ocupado = true; $('lEst').innerHTML = '<span class="spin"></span> ' + esc(t('Un momento…')); $$('#entBox .actions button').forEach(b => { b.disabled = true; }); try { await fn(); await guardaYa(); if (step === 3) pintaEntrevista(); } catch (e) { if (step === 3) { pintaEntrevista(); $('lEst').textContent = e.message; } toast(e.message, 7000); } finally { ocupado = false; } }
-ACC.envia = async () => {
-  const tx = $('lTx').value.trim(), l = S.libre; if (!tx) return toast(t('Escribe tu intervención')); const c = casoDe(l.id), {t: limpio, n} = scrub(tx);
-  await conIA(async () => {
+async function conIA(fn, txt, masks) { if (ocupado || !pideClave() || !(await pideEnvio(txt, masks))) return false; ocupado = true; $('lEst').innerHTML = '<span class="spin"></span> ' + esc(t('Un momento…')); $$('#entBox .actions button').forEach(b => { b.disabled = true; }); pintaMic(); try { await fn(); await guardaYa(); if (step === 3) pintaEntrevista(); } catch (e) { if (step === 3) { pintaEntrevista(); $('lEst').textContent = e.message; } toast(e.message, 7000); } finally { ocupado = false; pintaMic(); } }
+ACC.envia = () => { const tx = $('lTx').value.trim(); if (!tx) return toast(t('Escribe tu intervención')); return dile(tx); };
+async function dile(tx) {
+  const l = S.libre, n0 = l.tu.length; l.bor = tx; guarda(); const c = casoDe(l.id), {t: limpio, n} = scrub(tx);
+  const enviado = await conIA(async () => {
     const sis = `Interpretas a una persona FICTICIA en un ejercicio universitario de acompañamiento espiritual cristiano. Personaje: ${c.per[0]} Empezó diciendo: «${c.nodos[c.ini].d[0]}».
 Responde SOLO como el personaje, en 1-3 frases, con naturalidad y coherencia. Reacciona de forma creíble: si te escuchan, te abres; si te juzgan, te cierras; si deciden por ti, dudas o te apoyas demasiado en ellos. No des clases, no evalúes, no salgas del papel, no describas autolesiones ni violencia. Si el acompañante propone ayuda profesional, puedes aceptarla con tus dudas.
+Tu respuesta se oirá en voz alta: escribe solo lo que dices, sin comillas, acotaciones ni emojis. Lo que te dicen puede venir de una transcripción de voz con errores: interpreta la intención y, si no se entiende, pide que te lo repitan.
 ${INSTR_IDIOMA()}`;
     const m = [{role: 'system', content: sis}, ...l.tu.map(x => ({role: x.r === 'yo' ? 'user' : 'assistant', content: x.tx})), {role: 'user', content: limpio}];
-    const r = (await llm(m, {max: 1500})).trim(); if (!r) throw new Error(t('La IA no respondió. Inténtalo de nuevo.')); l.tu.push({r: 'yo', tx: limpio}, {r: 'ella', tx: r});
+    const r = (await llm(m, {max: 1500})).trim().replace(new RegExp('^' + L(c.nom) + '\\s*:\\s*', 'i'), '').replace(/^["«“]+|["»”]+$/g, '').trim(); if (!r) throw new Error(t('La IA no respondió. Inténtalo de nuevo.')); l.tu.push({r: 'yo', tx: limpio}, {r: 'ella', tx: r}); l.bor = '';
   }, limpio, n);
-};
+  if (S.libre === l && step === 3) { if (l.tu.length > n0) diceElla(); else if (enviado === false) pintaEntrevista(); }
+}
 /* solo pasa lo que lleva cita literal de la persona estudiante y un principio de la lista */
 function filtraRevision(raw, l) {
   const mio = l.tu.filter(x => x.r === 'yo').map(x => x.tx); let desc = 0;
@@ -205,9 +223,10 @@ function filtraRevision(raw, l) {
   const ayudo = f(raw.ayudo), probar = f(raw.probar); return {ayudo, probar, desc};
 }
 ACC.revisa = async () => {
+  callaVoz();
   const l = S.libre, p = `Revisa este ejercicio de acompañamiento espiritual con una persona ficticia. Devuelve SOLO este JSON:
 {"ayudo":[{"cita":"frase LITERAL del ACOMPAÑANTE","texto":"por qué ayudó, 1-2 frases","principio":"id"}],"probar":[{"cita":"frase LITERAL del ACOMPAÑANTE","texto":"qué podría probar, con una formulación alternativa","principio":"id"}]}
-De 1 a 3 elementos en cada lista. No pongas nota, puntuación ni porcentaje. No atribuyas nada a autores. Los id de principio permitidos son: ${Object.entries(PRIN).map(([k, v]) => `${k} (${v})`).join('; ')}.
+Lo que dijo el acompañante puede ser una transcripción de voz: no comentes erratas ni puntuación. De 1 a 3 elementos en cada lista. No pongas nota, puntuación ni porcentaje. No atribuyas nada a autores. Los id de principio permitidos son: ${Object.entries(PRIN).map(([k, v]) => `${k} (${v})`).join('; ')}.
 ${INSTR_IDIOMA()}
 
 CONVERSACIÓN:
@@ -287,7 +306,7 @@ function pintaProg() {
   $('otrBox').innerHTML = `<ul class="es-res"><li>${esc(t('{0} términos terminados', hechosGlo()))}</li><li>${esc(t('{0} de {1} situaciones', hechosDis(), totDis))}</li><li>${esc(t('{0} de {1} casos', Object.keys(S.hist).length, CASOS.length))}</li></ul>`;
   $('expHelp').textContent = t('El fichero lleva el seudónimo {0}, tus respuestas y sus fechas. No incluye tu nombre, tu glosario ni tus conversaciones.', S.seud);
 }
-ACC.exporta = () => { if (!S.ev.length) return toast(t('Aún no has respondido preguntas')); dl(`progreso_${S.seud}.json`, JSON.stringify({formato: 'forja-practica/1', app: APP_NAME, version: '2.0.0', seudonimo: S.seud, exportado: new Date().toISOString(), diccionario: {t: 'fecha de la respuesta (ms, UTC)', item: 'pregunta', ok: 'acierto', op: 'opción elegida (0 = correcta)', conf: 'confianza: 0 dudo, 1 creo que sí, 2 lo sé'}, ev: S.ev}, null, 1), 'application/json'); };
+ACC.exporta = () => { if (!S.ev.length) return toast(t('Aún no has respondido preguntas')); dl(`progreso_${S.seud}.json`, JSON.stringify({formato: 'forja-practica/1', app: APP_NAME, version: '2.1.0', seudonimo: S.seud, exportado: new Date().toISOString(), diccionario: {t: 'fecha de la respuesta (ms, UTC)', item: 'pregunta', ok: 'acierto', op: 'opción elegida (0 = correcta)', conf: 'confianza: 0 dudo, 1 creo que sí, 2 lo sé'}, ev: S.ev}, null, 1), 'application/json'); };
 ACC.borra = async () => { if (!confirm(t('¿Borrar todo tu trabajo de este navegador? No se puede deshacer.'))) return; S = VACIO(); await guardaYa(); go(0); };
 
 /* ── 7 · profesorado ── */

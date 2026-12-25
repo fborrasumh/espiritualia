@@ -431,6 +431,13 @@ table{border-collapse:collapse;width:100%;font-size:13.8px}th{background:var(--p
 .btn-primary{background:#C23E1A;border-color:#C23E1A}.btn-primary:hover{background:#A83213}.sh-step{color:#4A6079}.sh-lede{color:#40566F}
 .sdot:not([data-state="now"]) .lbl{display:block;position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:760px){.es-dos #gloFicha{order:-1}}
+/* voz */
+.es-voz{display:flex;align-items:center;gap:16px;margin:14px 0 10px;flex-wrap:wrap}.es-voz p{margin:0;flex:1 1 200px;font:500 17px/1.45 var(--texto)}
+.es-mic{display:inline-flex;align-items:center;gap:12px;min-height:64px;padding:12px 26px;border:0;border-radius:40px;background:#6B4FD8;color:#fff;font:700 17px var(--texto);cursor:pointer}.es-mic .i{width:28px;height:28px}.es-mic:hover{background:#5A3FC4}.es-mic:disabled{background:#5D7691;cursor:wait}.es-mic.rec{background:#B8371A;animation:es-pul 1.3s ease-in-out infinite}
+@keyframes es-pul{50%{box-shadow:0 0 0 12px rgba(184,55,26,.2)}}.es-cara.habla .halo{animation:es-hal .9s ease-in-out infinite}@keyframes es-hal{50%{opacity:1;stroke:#C98200;stroke-width:4}}
+.es-hab{margin:4px 0}.es-trans{margin-top:12px}.es-trans summary{cursor:pointer;font:700 15px var(--texto);color:var(--acero);min-height:36px;padding:6px 0}.es-boc .es-x{vertical-align:middle}
+@media(prefers-reduced-motion:reduce){.es-mic.rec,.es-cara.habla .halo{animation:none}}
+@media(max-width:760px){#btnIA span,#btnHelp span{display:block!important;position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 </style></head>
 <body>
 <svg style="display:none" aria-hidden="true">
@@ -483,6 +490,8 @@ table{border-collapse:collapse;width:100%;font-size:13.8px}th{background:var(--p
   <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></symbol>
   <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
   <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></symbol>
+<symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></symbol>
 </svg>
 
 <div class="topbar">
@@ -510,7 +519,7 @@ table{border-collapse:collapse;width:100%;font-size:13.8px}th{background:var(--p
   <div class="es-ruta" id="ruta"></div>
   <h2 class="sec-title" data-i18n="Dónde va cada cosa">Dónde va cada cosa</h2>
   <div class="zonas"><div class="zona l"><h3 data-i18n="En este dispositivo">En este dispositivo</h3><ul data-i18n="z.l"><li>Tu glosario, tus entrevistas, tu diseño y tus respuestas</li><li>Tu clave de IA, si usas una</li><li>Toda la práctica: funciona sin clave y sin conexión</li></ul></div>
-    <div class="zona n"><h3 data-i18n="Sale hacia tu proveedor de IA">Sale hacia tu proveedor de IA</h3><ul data-i18n="z.n"><li>Solo la conversación libre, si decides usarla</li><li>Antes del primer envío ves una muestra y la confirmas</li></ul></div></div>
+    <div class="zona n"><h3 data-i18n="Sale de tu dispositivo solo si lo usas">Sale de tu dispositivo solo si lo usas</h3><ul data-i18n="z.n"><li>Con la IA: la conversación libre, y antes del primer envío ves una muestra</li><li>Con el micrófono: tu navegador transcribe la voz; en Chrome y Edge el audio puede pasar por Google o Microsoft</li></ul></div></div>
   <div class="actions es-hubs"><button class="btn btn-ghost" type="button" data-a="ir" data-v="7"><svg class="i"><use href="#i-users"/></svg><span data-i18n="Profesorado">Profesorado</span></button><button class="btn btn-ghost" type="button" data-a="ir" data-v="8"><svg class="i"><use href="#i-book"/></svg><span data-i18n="Fuentes">Fuentes</span></button></div>
 </section>
 <section class="screen" data-step="1">
@@ -525,7 +534,7 @@ table{border-collapse:collapse;width:100%;font-size:13.8px}th{background:var(--p
   <div class="card" id="disBox"></div>
 </section>
 <section class="screen" data-step="3">
-  <header class="sh" style="--c:#E4572E"><div class="sh-ico"><svg class="i"><use href="#i-chat"/></svg></div><div><p class="sh-step" data-i18n="Paso 3 de 6">Paso 3 de 6</p><h2 data-i18n="Entrevista de acompañamiento">Entrevista de acompañamiento</h2><p class="sh-lede" data-i18n="Elige qué decir y mira qué ocurre. Cada respuesta cambia la conversación.">Elige qué decir y mira qué ocurre. Cada respuesta cambia la conversación.</p></div></header>
+  <header class="sh" style="--c:#E4572E"><div class="sh-ico"><svg class="i"><use href="#i-chat"/></svg></div><div><p class="sh-step" data-i18n="Paso 3 de 6">Paso 3 de 6</p><h2 data-i18n="Entrevista de acompañamiento">Entrevista de acompañamiento</h2><p class="sh-lede" data-i18n="Habla con la persona y mira qué ocurre. Cada respuesta cambia la conversación.">Habla con la persona y mira qué ocurre. Cada respuesta cambia la conversación.</p></div></header>
   <div id="entBox"></div>
 </section>
 <section class="screen" data-step="4">
@@ -1408,7 +1417,6 @@ const I18N = {
   "Consuelo aparente": "Apparent consolation",
   "Contrastar con la fuente": "Compare with the source",
   "Conversación": "Conversation",
-  "Conversar con IA": "Talk with AI",
   "Correcto": "Correct",
   "Correcto, y dudabas: confía un poco más": "Correct, and you were in doubt: trust yourself a little more",
   "Creo que sí": "I think so",
@@ -1446,7 +1454,6 @@ const I18N = {
   "El giro está en el paso {0}": "The turn is at step {0}",
   "Elegir otra persona": "Choose another person",
   "Elige dos términos distintos": "Choose two different terms",
-  "Elige qué decir y mira qué ocurre. Cada respuesta cambia la conversación.": "Choose what to say and see what happens. Each reply changes the conversation.",
   "Elige una respuesta": "Choose an answer",
   "Empezar de cero": "Start from scratch",
   "Empezar de nuevo": "Start again",
@@ -1598,7 +1605,6 @@ const I18N = {
   "Termina dos términos y aparecerán aquí para que los unas.": "Finish two terms and they will appear here for you to link.",
   "Terminar y revisar": "Finish and review",
   "Texto o tema, y dos o tres puntos breves.": "Text or theme, and two or three brief points.",
-  "Todo se guarda en este navegador. Solo sale algo si usas la IA, y antes ves una muestra. No escribas datos ni confidencias de personas reales.": "Everything is stored in this browser. Something leaves it only if you use the AI, and you see a sample first. Do not write data or confidences of real people.",
   "Tres preguntas abiertas para empezar.": "Three open questions to begin.",
   "Tu camino": "Your path",
   "Tu diseño tiene todos los apartados": "Your design has all the sections",
@@ -1640,7 +1646,7 @@ const I18N = {
   "respuesta y explicación": "answer and explanation",
   "tipo": "type",
   "z.l": "<li>Your glossary, conversations, design and answers</li><li>Your AI key, if you use one</li><li>All the practice: it works without a key or a connection</li>",
-  "z.n": "<li>Only the free conversation, if you decide to use it</li><li>Before the first send you see a sample and confirm it</li>",
+  "z.n": "<li>With the AI: the free conversation, and you see a sample before the first send</li><li>With the microphone: your browser transcribes your voice; in Chrome and Edge the audio may go through Google or Microsoft</li>",
   "{0} aciertos en {1} respuestas.": "{0} correct out of {1} answers.",
   "{0} de {1} apartados": "{0} of {1} sections",
   "{0} de {1} casos": "{0} of {1} cases",
@@ -1668,6 +1674,32 @@ const I18N = {
   "b.aplicar": "apply",
   "b.analizar": "analyse",
   "b.evaluar": "evaluate",
+  "Tu dispositivo no tiene voz en este idioma. Lee la transcripción.": "Your device has no voice for this language. Read the transcript.",
+  "Escuchando… pulsa para parar": "Listening… press to stop",
+  "Pulsa y habla": "Press and speak",
+  "Tu navegador no transcribe la voz. Prueba con Chrome, Edge o Safari, o escribe.": "Your browser does not transcribe speech. Try Chrome, Edge or Safari, or type.",
+  "No hay permiso para usar el micrófono. Actívalo en el navegador o escribe.": "There is no permission to use the microphone. Allow it in the browser or type.",
+  "No se ha oído nada. Vuelve a intentarlo.": "Nothing was heard. Try again.",
+  "Transcribir la voz necesita conexión. Puedes escribir.": "Transcribing speech needs a connection. You can type.",
+  "No se encuentra ningún micrófono.": "No microphone was found.",
+  "Tu navegador no transcribe este idioma. Puedes escribir.": "Your browser does not transcribe this language. You can type.",
+  "Habla ahora. Se envía cuando te callas.": "Speak now. It is sent when you stop talking.",
+  "La persona habla en voz alta": "The person speaks aloud",
+  "Tu navegador transcribe tu voz. En Chrome y Edge, el audio puede pasar por servidores de Google o Microsoft.": "Your browser transcribes your voice. In Chrome and Edge, the audio may go through Google or Microsoft servers.",
+  "Conversar con voz (IA)": "Talk by voice (AI)",
+  "Escuchar": "Listen",
+  "O dilo en voz alta": "Or say it aloud",
+  "He oído «{0}» y no sé cuál de las respuestas es. Repítela o púlsala.": "I heard “{0}” and cannot tell which reply it is. Repeat it or press it.",
+  "Enviar otra vez": "Send again",
+  "Volver a oír": "Hear again",
+  "Prefiero escribir": "I prefer to type",
+  "Prefiero hablar": "I prefer to speak",
+  "Transcripción": "Transcript",
+  "Sale de tu dispositivo solo si lo usas": "Leaves your device only if you use it",
+  "Habla con la persona y mira qué ocurre. Cada respuesta cambia la conversación.": "Talk with the person and see what happens. Each reply changes the conversation.",
+  "Hablar con la persona": "Talking with the person",
+  "Pulsa el micrófono, habla y calla: tu frase se envía sola y la persona te contesta en voz alta. La app no guarda el audio, solo el texto. Si no puedes hablar, puedes escribir.": "Press the microphone, speak and stop: your words are sent automatically and the person answers aloud. The app does not store the audio, only the text. If you cannot speak, you can type.",
+  "Todo se guarda en este navegador. Solo sale algo si usas la IA, y antes ves una muestra, o si usas el micrófono: en Chrome y Edge el audio puede pasar por servidores de Google o Microsoft. No des datos ni confidencias de personas reales.": "Everything is stored in this browser. Something leaves it only if you use the AI, and you see a sample first, or if you use the microphone: in Chrome and Edge the audio may go through Google or Microsoft servers. Do not give data or confidences of real people.",
   "title": "EspiritualIA · Practice laboratory for Spiritual Accompaniment",
   "hero.eyebrow": "Spiritual Accompaniment · Pastoral Action · PUCE TEC",
   "hero.lede": "Build your glossary, tell consolation from desolation, lead simulated conversations and design your own experience. Every idea points to the course bibliography.",
@@ -1710,7 +1742,6 @@ const I18N = {
   "Consuelo aparente": "Consolo aparente",
   "Contrastar con la fuente": "Contrastar com a fonte",
   "Conversación": "Conversa",
-  "Conversar con IA": "Conversar com IA",
   "Correcto": "Correto",
   "Correcto, y dudabas: confía un poco más": "Correto, e duvidavas: confia um pouco mais",
   "Creo que sí": "Creio que sim",
@@ -1748,7 +1779,6 @@ const I18N = {
   "El giro está en el paso {0}": "A viragem está no passo {0}",
   "Elegir otra persona": "Escolher outra pessoa",
   "Elige dos términos distintos": "Escolhe dois termos diferentes",
-  "Elige qué decir y mira qué ocurre. Cada respuesta cambia la conversación.": "Escolhe o que dizer e vê o que acontece. Cada resposta muda a conversa.",
   "Elige una respuesta": "Escolhe uma resposta",
   "Empezar de cero": "Começar do zero",
   "Empezar de nuevo": "Começar de novo",
@@ -1900,7 +1930,6 @@ const I18N = {
   "Termina dos términos y aparecerán aquí para que los unas.": "Termina dois termos e aparecerão aqui para os unires.",
   "Terminar y revisar": "Terminar e rever",
   "Texto o tema, y dos o tres puntos breves.": "Texto ou tema, e dois ou três pontos breves.",
-  "Todo se guarda en este navegador. Solo sale algo si usas la IA, y antes ves una muestra. No escribas datos ni confidencias de personas reales.": "Tudo se guarda neste navegador. Só sai algo se usares a IA, e antes vês uma amostra. Não escrevas dados nem confidências de pessoas reais.",
   "Tres preguntas abiertas para empezar.": "Três perguntas abertas para começar.",
   "Tu camino": "O teu caminho",
   "Tu diseño tiene todos los apartados": "O teu desenho tem todas as secções",
@@ -1942,7 +1971,7 @@ const I18N = {
   "respuesta y explicación": "resposta e explicação",
   "tipo": "tipo",
   "z.l": "<li>O teu glossário, as tuas entrevistas, o teu desenho e as tuas respostas</li><li>A tua chave de IA, se usares uma</li><li>Toda a prática: funciona sem chave e sem ligação</li>",
-  "z.n": "<li>Só a conversa livre, se decidires usá-la</li><li>Antes do primeiro envio vês uma amostra e confirmas</li>",
+  "z.n": "<li>Com a IA: a conversa livre, e antes do primeiro envio vês uma amostra</li><li>Com o microfone: o teu navegador transcreve a voz; no Chrome e no Edge o áudio pode passar pela Google ou pela Microsoft</li>",
   "{0} aciertos en {1} respuestas.": "{0} acertos em {1} respostas.",
   "{0} de {1} apartados": "{0} de {1} secções",
   "{0} de {1} casos": "{0} de {1} casos",
@@ -1970,6 +1999,32 @@ const I18N = {
   "b.aplicar": "aplicar",
   "b.analizar": "analisar",
   "b.evaluar": "avaliar",
+  "Tu dispositivo no tiene voz en este idioma. Lee la transcripción.": "O teu dispositivo não tem voz neste idioma. Lê a transcrição.",
+  "Escuchando… pulsa para parar": "A ouvir… carrega para parar",
+  "Pulsa y habla": "Carrega e fala",
+  "Tu navegador no transcribe la voz. Prueba con Chrome, Edge o Safari, o escribe.": "O teu navegador não transcreve a voz. Experimenta Chrome, Edge ou Safari, ou escreve.",
+  "No hay permiso para usar el micrófono. Actívalo en el navegador o escribe.": "Não há permissão para usar o microfone. Ativa-o no navegador ou escreve.",
+  "No se ha oído nada. Vuelve a intentarlo.": "Não se ouviu nada. Tenta outra vez.",
+  "Transcribir la voz necesita conexión. Puedes escribir.": "Transcrever a voz precisa de ligação. Podes escrever.",
+  "No se encuentra ningún micrófono.": "Não se encontra nenhum microfone.",
+  "Tu navegador no transcribe este idioma. Puedes escribir.": "O teu navegador não transcreve este idioma. Podes escrever.",
+  "Habla ahora. Se envía cuando te callas.": "Fala agora. Envia-se quando te calas.",
+  "La persona habla en voz alta": "A pessoa fala em voz alta",
+  "Tu navegador transcribe tu voz. En Chrome y Edge, el audio puede pasar por servidores de Google o Microsoft.": "O teu navegador transcreve a tua voz. No Chrome e no Edge, o áudio pode passar por servidores da Google ou da Microsoft.",
+  "Conversar con voz (IA)": "Conversar por voz (IA)",
+  "Escuchar": "Ouvir",
+  "O dilo en voz alta": "Ou di-lo em voz alta",
+  "He oído «{0}» y no sé cuál de las respuestas es. Repítela o púlsala.": "Ouvi «{0}» e não sei qual das respostas é. Repete-a ou carrega nela.",
+  "Enviar otra vez": "Enviar outra vez",
+  "Volver a oír": "Ouvir outra vez",
+  "Prefiero escribir": "Prefiro escrever",
+  "Prefiero hablar": "Prefiro falar",
+  "Transcripción": "Transcrição",
+  "Sale de tu dispositivo solo si lo usas": "Sai do teu dispositivo só se o usares",
+  "Habla con la persona y mira qué ocurre. Cada respuesta cambia la conversación.": "Fala com a pessoa e vê o que acontece. Cada resposta muda a conversa.",
+  "Hablar con la persona": "Falar com a pessoa",
+  "Pulsa el micrófono, habla y calla: tu frase se envía sola y la persona te contesta en voz alta. La app no guarda el audio, solo el texto. Si no puedes hablar, puedes escribir.": "Carrega no microfone, fala e cala-te: a tua frase envia-se sozinha e a pessoa responde em voz alta. A app não guarda o áudio, só o texto. Se não podes falar, podes escrever.",
+  "Todo se guarda en este navegador. Solo sale algo si usas la IA, y antes ves una muestra, o si usas el micrófono: en Chrome y Edge el audio puede pasar por servidores de Google o Microsoft. No des datos ni confidencias de personas reales.": "Tudo se guarda neste navegador. Só sai algo se usares a IA, e antes vês uma amostra, ou se usares o microfone: no Chrome e no Edge o áudio pode passar por servidores da Google ou da Microsoft. Não dês dados nem confidências de pessoas reais.",
   "title": "EspiritualIA · Laboratório de prática do Acompanhamento Espiritual",
   "hero.eyebrow": "Acompanhamento Espiritual · Ação Pastoral · PUCE TEC",
   "hero.lede": "Construa o seu glossário, distinga consolação de desolação, conduza entrevistas simuladas e desenhe a sua própria experiência. Cada ideia remete para a bibliografia da disciplina.",
@@ -2012,7 +2067,6 @@ const I18N = {
   "Consuelo aparente": "Itxurazko kontsolamendua",
   "Contrastar con la fuente": "Alderatu iturriarekin",
   "Conversación": "Elkarrizketa",
-  "Conversar con IA": "Hitz egin AArekin",
   "Correcto": "Zuzen",
   "Correcto, y dudabas: confía un poco más": "Zuzen, eta zalantzan zeunden: izan konfiantza pixka bat gehiago",
   "Creo que sí": "Baietz uste dut",
@@ -2050,7 +2104,6 @@ const I18N = {
   "El giro está en el paso {0}": "Bira {0}. urratsean dago",
   "Elegir otra persona": "Aukeratu beste pertsona bat",
   "Elige dos términos distintos": "Aukeratu bi termino desberdin",
-  "Elige qué decir y mira qué ocurre. Cada respuesta cambia la conversación.": "Aukeratu zer esan eta ikusi zer gertatzen den. Erantzun bakoitzak elkarrizketa aldatzen du.",
   "Elige una respuesta": "Aukeratu erantzun bat",
   "Empezar de cero": "Hasi hutsetik",
   "Empezar de nuevo": "Hasi berriro",
@@ -2202,7 +2255,6 @@ const I18N = {
   "Termina dos términos y aparecerán aquí para que los unas.": "Amaitu bi termino eta hemen agertuko dira lot ditzazun.",
   "Terminar y revisar": "Amaitu eta berrikusi",
   "Texto o tema, y dos o tres puntos breves.": "Testua edo gaia, eta bizpahiru puntu labur.",
-  "Todo se guarda en este navegador. Solo sale algo si usas la IA, y antes ves una muestra. No escribas datos ni confidencias de personas reales.": "Dena nabigatzaile honetan gordetzen da. AA erabiltzen baduzu bakarrik irteten da zerbait, eta aurretik lagin bat ikusten duzu. Ez idatzi benetako pertsonen daturik ezta konfidentziarik ere.",
   "Tres preguntas abiertas para empezar.": "Hasteko hiru galdera ireki.",
   "Tu camino": "Zure bidea",
   "Tu diseño tiene todos los apartados": "Zure diseinuak atal guztiak ditu",
@@ -2244,7 +2296,7 @@ const I18N = {
   "respuesta y explicación": "erantzuna eta azalpena",
   "tipo": "mota",
   "z.l": "<li>Zure glosarioa, elkarrizketak, diseinua eta erantzunak</li><li>Zure AA gakoa, bat erabiltzen baduzu</li><li>Praktika osoa: gakorik eta konexiorik gabe dabil</li>",
-  "z.n": "<li>Elkarrizketa librea bakarrik, erabiltzea erabakitzen baduzu</li><li>Lehen bidalketaren aurretik lagin bat ikusi eta berresten duzu</li>",
+  "z.n": "<li>AArekin: elkarrizketa librea, eta lehen bidalketaren aurretik lagin bat ikusten duzu</li><li>Mikrofonoarekin: nabigatzaileak ahotsa transkribatzen du; Chrome eta Edgen audioa Google edo Microsoftetik igaro daiteke</li>",
   "{0} aciertos en {1} respuestas.": "{1} erantzunetik {0} asmatuta.",
   "{0} de {1} apartados": "{1} ataletik {0}",
   "{0} de {1} casos": "{1} kasutik {0}",
@@ -2272,6 +2324,32 @@ const I18N = {
   "b.aplicar": "aplikatu",
   "b.analizar": "aztertu",
   "b.evaluar": "ebaluatu",
+  "Tu dispositivo no tiene voz en este idioma. Lee la transcripción.": "Zure gailuak ez du ahotsik hizkuntza honetan. Irakurri transkripzioa.",
+  "Escuchando… pulsa para parar": "Entzuten… sakatu gelditzeko",
+  "Pulsa y habla": "Sakatu eta hitz egin",
+  "Tu navegador no transcribe la voz. Prueba con Chrome, Edge o Safari, o escribe.": "Zure nabigatzaileak ez du ahotsa transkribatzen. Probatu Chrome, Edge edo Safari, edo idatzi.",
+  "No hay permiso para usar el micrófono. Actívalo en el navegador o escribe.": "Ez dago mikrofonoa erabiltzeko baimenik. Aktibatu nabigatzailean edo idatzi.",
+  "No se ha oído nada. Vuelve a intentarlo.": "Ez da ezer entzun. Saiatu berriro.",
+  "Transcribir la voz necesita conexión. Puedes escribir.": "Ahotsa transkribatzeko konexioa behar da. Idatz dezakezu.",
+  "No se encuentra ningún micrófono.": "Ez da mikrofonorik aurkitu.",
+  "Tu navegador no transcribe este idioma. Puedes escribir.": "Zure nabigatzaileak ez du hizkuntza hau transkribatzen. Idatz dezakezu.",
+  "Habla ahora. Se envía cuando te callas.": "Hitz egin orain. Isiltzean bidaltzen da.",
+  "La persona habla en voz alta": "Pertsonak ozen hitz egiten du",
+  "Tu navegador transcribe tu voz. En Chrome y Edge, el audio puede pasar por servidores de Google o Microsoft.": "Zure nabigatzaileak zure ahotsa transkribatzen du. Chrome eta Edgen, audioa Google edo Microsoften zerbitzarietatik igaro daiteke.",
+  "Conversar con voz (IA)": "Ahoz hitz egin (AA)",
+  "Escuchar": "Entzun",
+  "O dilo en voz alta": "Edo esan ozen",
+  "He oído «{0}» y no sé cuál de las respuestas es. Repítela o púlsala.": "«{0}» entzun dut eta ez dakit zein erantzun den. Errepikatu edo sakatu.",
+  "Enviar otra vez": "Bidali berriro",
+  "Volver a oír": "Entzun berriro",
+  "Prefiero escribir": "Nahiago dut idatzi",
+  "Prefiero hablar": "Nahiago dut hitz egin",
+  "Transcripción": "Transkripzioa",
+  "Sale de tu dispositivo solo si lo usas": "Zure gailutik irteten da erabiltzen baduzu bakarrik",
+  "Habla con la persona y mira qué ocurre. Cada respuesta cambia la conversación.": "Hitz egin pertsonarekin eta ikusi zer gertatzen den. Erantzun bakoitzak elkarrizketa aldatzen du.",
+  "Hablar con la persona": "Pertsonarekin hitz egin",
+  "Pulsa el micrófono, habla y calla: tu frase se envía sola y la persona te contesta en voz alta. La app no guarda el audio, solo el texto. Si no puedes hablar, puedes escribir.": "Sakatu mikrofonoa, hitz egin eta isildu: zure esaldia bakarrik bidaltzen da eta pertsonak ozen erantzuten dizu. Aplikazioak ez du audioa gordetzen, testua bakarrik. Ezin baduzu hitz egin, idatz dezakezu.",
+  "Todo se guarda en este navegador. Solo sale algo si usas la IA, y antes ves una muestra, o si usas el micrófono: en Chrome y Edge el audio puede pasar por servidores de Google o Microsoft. No des datos ni confidencias de personas reales.": "Dena nabigatzaile honetan gordetzen da. AA erabiltzen baduzu bakarrik irteten da zerbait, eta aurretik lagin bat ikusten duzu, edo mikrofonoa erabiltzen baduzu: Chrome eta Edgen audioa Google edo Microsoften zerbitzarietatik igaro daiteke. Ez eman benetako pertsonen daturik ezta konfidentziarik ere.",
   "title": "EspiritualIA · Laguntza espirituala praktikatzeko laborategia",
   "hero.eyebrow": "Laguntza Espirituala · Ekintza Pastorala · PUCE TEC",
   "hero.lede": "Eraiki zure glosarioa, bereizi kontsolamendua eta desolazioa, gidatu elkarrizketa simulatuak eta diseinatu zure esperientzia. Ideia bakoitzak ikasgaiaren bibliografiara garamatza.",
@@ -2731,6 +2809,57 @@ function gift(curr) {
 }
 if (typeof module !== 'undefined') module.exports = {BLOOM, BLOOM_B, MOTOR, pElo, replay, dominio, siguiente, validaCurriculo, analitica, moodleXML, gift};
 
+/* ══ Voz. Mismo sistema que FamilIA (github.com/fborrasumh/familia): el navegador transcribe lo que dices, se envía al callar
+   y la persona responde en voz alta con las voces del sistema. ══ */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const VOZ = {lucia: 'f', mateo: 'm', rosa: 'f'};
+let rec = null, escuchando = false;
+function habla(txt, id, forzar = false) {
+  if ((!forzar && !S.habla) || !window.speechSynthesis) return false;
+  try {
+    speechSynthesis.cancel();
+    const loc = LOCALE[LANG], cod = v => (v.lang || '').replace('_', '-'), todas = speechSynthesis.getVoices(), vs = todas.filter(v => cod(v).toLowerCase().startsWith(LANG));
+    if (todas.length && !vs.length) { toast(t('Tu dispositivo no tiene voz en este idioma. Lee la transcripción.'), 6000); return false; }
+    const u = new SpeechSynthesisUtterance(txt), v = vs.find(v => cod(v) === loc) || vs[0]; u.lang = loc; if (v) u.voice = v;
+    u.pitch = VOZ[id] === 'f' ? 1.15 : .85; u.rate = 1;
+    const marca = on => document.querySelector('#entBox .es-cara')?.classList.toggle('habla', on);
+    u.onstart = () => marca(true); u.onend = u.onerror = () => marca(false);
+    speechSynthesis.speak(u); return true;
+  } catch { return false; }
+}
+function pintaMic() {
+  const b = $('btnMic'); if (!b) return;
+  b.setAttribute('aria-pressed', String(escuchando)); b.classList.toggle('rec', escuchando); b.disabled = ocupado;
+  b.querySelector('span').textContent = escuchando ? t('Escuchando… pulsa para parar') : t('Pulsa y habla');
+}
+const estadoVoz = x => { const e = $('vEst'); if (e) e.textContent = x; };
+function callaVoz() { try { window.speechSynthesis && speechSynthesis.cancel(); } catch {} if (rec) { rec.onend = rec.onresult = rec.onerror = null; try { rec.abort(); } catch {} rec = null; } escuchando = false; }
+/* escucha una intervención y, al terminar, llama a fin(texto) */
+function oye(fin) {
+  if (!SR) return toast(t('Tu navegador no transcribe la voz. Prueba con Chrome, Edge o Safari, o escribe.'), 7000);
+  if (escuchando) { try { rec.stop(); } catch {} return; }
+  callaVoz(); let dicho = '', fallo = false;
+  rec = new SR(); rec.lang = LOCALE[LANG]; rec.interimResults = true; rec.continuous = false; rec.maxAlternatives = 1;
+  rec.onresult = e => { let inter = ''; for (let i = e.resultIndex; i < e.results.length; i++) { const r = e.results[i]; if (r.isFinal) dicho += r[0].transcript + ' '; else inter += r[0].transcript; } estadoVoz('«' + (dicho + inter).trim() + '»'); };
+  rec.onerror = e => {
+    const per = t('No hay permiso para usar el micrófono. Actívalo en el navegador o escribe.');
+    const m = {'not-allowed': per, 'service-not-allowed': per, 'no-speech': t('No se ha oído nada. Vuelve a intentarlo.'), network: t('Transcribir la voz necesita conexión. Puedes escribir.'), 'audio-capture': t('No se encuentra ningún micrófono.'), 'language-not-supported': t('Tu navegador no transcribe este idioma. Puedes escribir.')}[e.error];
+    if (m) { fallo = true; estadoVoz(m); }
+  };
+  rec.onend = () => { rec = null; escuchando = false; pintaMic(); if (dicho.trim()) fin(dicho.trim()); else if (!fallo) estadoVoz(t('No se ha oído nada. Vuelve a intentarlo.')); };
+  try { rec.start(); escuchando = true; pintaMic(); estadoVoz(t('Habla ahora. Se envía cuando te callas.')); } catch { rec = null; escuchando = false; pintaMic(); }
+}
+/* en la entrevista guiada: ¿cuál de las respuestas ha dicho? −1 si no está claro */
+function cualDice(dicho, ops) {
+  const pal = s => new Set(norm(s).split(/[^\p{L}\p{N}]+/u).filter(w => w.length > 2)), d = pal(dicho);
+  const p = ops.map((o, i) => { const w = pal(o); return [i, w.size ? [...w].filter(x => d.has(x)).length / w.size : 0]; }).sort((a, b) => b[1] - a[1]);
+  return p[0][1] >= .34 && p[0][1] - (p[1]?.[1] || 0) >= .15 ? p[0][0] : -1;
+}
+const micHtml = accion => `<div class="es-voz"><button type="button" class="es-mic" id="btnMic" data-a="${accion}" aria-pressed="false">${ico('mic')}<span>${esc(t('Pulsa y habla'))}</span></button><p id="vEst" role="status"></p></div>`;
+const hablaHtml = () => `<label class="fa-chk es-hab"><input type="checkbox" id="chkHabla" ${S.habla ? 'checked' : ''}><span>${esc(t('La persona habla en voz alta'))}</span></label>`;
+const enlazaHabla = () => { const e = $('chkHabla'); if (e) e.onchange = () => { S.habla = e.checked; if (!S.habla) try { speechSynthesis.cancel(); } catch {} guarda(); }; };
+const avisoVoz = () => `<p class="help">${esc(t('Tu navegador transcribe tu voz. En Chrome y Edge, el audio puede pasar por servidores de Google o Microsoft.'))}</p>`;
+
 /* ══ EspiritualIA 2: interfaz. Los contenidos son datos (fuentes, glosario, discernir, casos, banco); el motor adaptativo es lógica pura. ══ */
 const STEPS = ['Inicio', 'Glosario', 'Discernir', 'Entrevista', 'Diseñar', 'Practicar', 'Progreso'];
 const HUBS = ['Profesorado', 'Fuentes'];
@@ -2741,14 +2870,15 @@ const GLOS = [
   ['¿De dónde salen los contenidos?', 'Solo de la bibliografía del sílabo que se pudo consultar en línea. Cada explicación indica su fuente. La redacción es una síntesis hecha con IA que el profesorado debe validar.'],
   ['¿Cómo se elige la siguiente pregunta?', 'Empieza por una de cada resultado de aprendizaje. Después vuelve sobre lo que fallaste y dedica más tiempo a lo que dominas menos.'],
   ['¿Qué es el dominio?', 'Una estimación de la probabilidad de acertar una pregunta de dificultad media. Baja si pasan días sin practicar. No es una nota.'],
+  ['Hablar con la persona', 'Pulsa el micrófono, habla y calla: tu frase se envía sola y la persona te contesta en voz alta. La app no guarda el audio, solo el texto. Si no puedes hablar, puedes escribir.'],
   ['Evidencia en la que se basa', 'Práctica de recuperación: Roediger y Karpicke (2006), doi:10.1111/j.1467-9280.2006.01693.x. Espaciado: Cepeda et al. (2006), doi:10.1037/0033-2909.132.3.354. Intercalado: Rohrer y Taylor (2007), doi:10.1007/s11251-007-9015-8.'],
-  ['Privacidad', 'Todo se guarda en este navegador. Solo sale algo si usas la IA, y antes ves una muestra. No escribas datos ni confidencias de personas reales.']
+  ['Privacidad', 'Todo se guarda en este navegador. Solo sale algo si usas la IA, y antes ves una muestra, o si usas el micrófono: en Chrome y Edge el audio puede pasar por servidores de Google o Microsoft. No des datos ni confidencias de personas reales.']
 ];
 const KEYP = () => 'v2';
-const VACIO = () => ({ev: [], seud: 'E-' + Array.from(crypto.getRandomValues(new Uint8Array(3))).map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase(), resp: null, sel: null, conf: null, pick: null, ia: {}, glo: {}, prop: [], ter: 'acompanamiento', mapa: [], pos: {}, tab: 0, rel: {}, ri: 0, lin: {}, ale: {}, juego: null, hist: {}, libre: null, dis: {}, rub: {}});
+const VACIO = () => ({ev: [], seud: 'E-' + Array.from(crypto.getRandomValues(new Uint8Array(3))).map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase(), resp: null, sel: null, conf: null, pick: null, ia: {}, glo: {}, prop: [], ter: 'acompanamiento', mapa: [], pos: {}, tab: 0, rel: {}, ri: 0, lin: {}, ale: {}, juego: null, hist: {}, libre: null, dis: {}, rub: {}, voz: true, habla: true, trans: false});
 let S = VACIO(), ENVIO_OK = false, ANA = null, ocupado = false;
 let CURR = currDe('es');
-window.addEventListener('langchange', () => { CURR = currDe(LANG); });
+window.addEventListener('langchange', () => { callaVoz(); CURR = currDe(LANG); });
 const itemDe = id => CURR.items.find(i => i.id === id);
 const pct = x => x == null ? '—' : Math.round(x * 100) + ' %';
 const btn = (txt, data, cls = 'btn-ghost', ic = '') => `<button class="btn ${cls}" type="button" ${data}>${ic ? ico(ic) : ''}<span>${esc(txt)}</span></button>`;
@@ -2756,6 +2886,7 @@ const caja = (cls, tit, cuerpo, src) => `<div class="es-fb ${cls}" role="status"
 const mira = id => { const e = $(id); if (e) { e.setAttribute('tabindex', '-1'); e.focus({preventScroll: true}); const r = e.getBoundingClientRect(); if (r.top < 90 || r.top > innerHeight - 220) scrollTo({top: scrollY + r.top - 110, behavior: 'smooth'}); } };
 /* un solo despachador: data-a="acción" data-v="valor" */
 const ACC = {};
+const goBase = go; go = i => { callaVoz(); goBase(i); };
 document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && !b.disabled && ACC[b.dataset.a]) ACC[b.dataset.a](b.dataset.v, b); });
 
 /* ── 0 · inicio ── */
@@ -2883,16 +3014,20 @@ function pintaEntrevista() {
   const box = $('entBox');
   if (S.libre) return pintaLibre(box);
   if (!S.juego) {
-    box.innerHTML = `<div class="es-casos">${CASOS.map(c => { const h = S.hist[c.id]; return `<article class="card es-caso" style="--c:${c.color}">${cara(c, h ? h.g : [50, 50, 50, 50])}<h3>${esc(L(c.tit))}</h3><p>${esc(L(c.per))}</p><p class="help">${esc(c.ra)}${h ? ' · ' + esc(t('Hecho {0} veces', h.n)) : ''}</p><div class="actions">${btn(h ? t('Repetir la entrevista') : t('Empezar la entrevista'), `data-a="caso" data-v="${c.id}"`, 'btn-primary')}${btn(t('Conversar con IA'), `data-a="libre" data-v="${c.id}"`, 'btn-ghost', 'sparkles')}</div></article>`; }).join('')}</div><p class="help">${esc(t('Personas ficticias. Si algo de estas historias te remueve, para y habla con alguien de confianza.'))}</p>`; return;
+    box.innerHTML = `<div class="es-casos">${CASOS.map(c => { const h = S.hist[c.id]; return `<article class="card es-caso" style="--c:${c.color}">${cara(c, h ? h.g : [50, 50, 50, 50])}<h3>${esc(L(c.tit))}</h3><p>${esc(L(c.per))}</p><p class="help">${esc(c.ra)}${h ? ' · ' + esc(t('Hecho {0} veces', h.n)) : ''}</p><div class="actions">${btn(h ? t('Repetir la entrevista') : t('Empezar la entrevista'), `data-a="caso" data-v="${c.id}"`, 'btn-primary')}${btn(t('Conversar con voz (IA)'), `data-a="libre" data-v="${c.id}"`, 'btn-ghost', 'mic')}</div></article>`; }).join('')}</div><p class="help">${esc(t('Personas ficticias. Si algo de estas historias te remueve, para y habla con alguien de confianza.'))}</p>`; return;
   }
   const j = S.juego, {c, n, g} = partida(j), prev = j.ver ? partida({id: j.id, log: j.log.slice(0, -1)}) : null;
   if (n === null && !j.ver) return pintaFin(box, j, c, g);
   const nodo = c.nodos[prev ? prev.n : n], ult = prev ? nodo.ops[j.log.at(-1)] : null;
-  box.innerHTML = `<div class="card es-escena">${cara(c, g)}<div class="es-dice"><p class="es-boc" lang="${LANG}">${esc(L(nodo.d))}</p>
+  box.innerHTML = `<div class="card es-escena">${cara(c, g)}<div class="es-dice"><p class="es-boc" lang="${LANG}">${esc(L(nodo.d))} <button type="button" class="es-x" data-a="oir" aria-label="${esc(t('Escuchar'))}">${ico('volume')}</button></p>
     ${ult ? `<p class="es-boc yo">${esc(L(ult.tx))}</p>${caja(['no', 'med', 'ok'][ult.q], t(['Esto ha hecho daño', 'Se puede mejorar', 'Buena intervención'][ult.q]), L(ult.w), ult.src)}<div class="actions">${btn(n === null ? t('Ver el recorrido') : t('Seguir'), 'data-a="sigue"', 'btn-primary')}</div>`
-      : `<p class="es-cap">${esc(t('¿Qué le dices?'))}</p><div class="es-ops">${baraja(nodo.ops.length, c.id + n).map(k => `<button type="button" class="es-op" data-a="dice" data-v="${k}">${esc(L(nodo.ops[k].tx))}</button>`).join('')}</div>`}</div>${medidas(g)}</div>
-    <div class="actions">${btn(t('Salir de la entrevista'), 'data-a="salir"', 'btn-ghost btn-sm', 'left')}</div>`;
+      : `<p class="es-cap">${esc(t('¿Qué le dices?'))}</p><div class="es-ops">${baraja(nodo.ops.length, c.id + n).map(k => `<button type="button" class="es-op" data-a="dice" data-v="${k}">${esc(L(nodo.ops[k].tx))}</button>`).join('')}</div>${SR ? `<p class="es-cap">${esc(t('O dilo en voz alta'))}</p>${micHtml('diceVoz')}${avisoVoz()}` : ''}`}</div>${medidas(g)}</div>
+    <div class="actions">${btn(t('Salir de la entrevista'), 'data-a="salir"', 'btn-ghost btn-sm', 'left')}${hablaHtml()}</div>`;
+  enlazaHabla();
 }
+const dichoAhora = () => { const j = S.juego, {c, n} = partida(j.ver ? {id: j.id, log: j.log.slice(0, -1)} : j); return n === null ? '' : L(c.nodos[n].d); };
+ACC.oir = () => habla(dichoAhora(), S.juego.id, true);
+ACC.diceVoz = () => { const j = S.juego, {c, n} = partida(j), ops = c.nodos[n].ops; oye(tx => { const k = cualDice(tx, ops.map(o => L(o.tx))); if (k < 0) return estadoVoz(t('He oído «{0}» y no sé cuál de las respuestas es. Repítela o púlsala.', tx)); ACC.dice(k); }); };
 function pintaFin(box, j, c, g) {
   let n = c.ini; const pasos = j.log.map(k => { const nd = c.nodos[n], o = nd.ops[k]; n = o.n; return {nd, o, mejor: nd.ops.find(x => x.q === 2)}; }), b = pasos.filter(p => p.o.q === 2).length;
   box.innerHTML = `<div class="card es-escena">${cara(c, g)}<div class="es-dice"><h3>${esc(t('Así ha ido el encuentro con {0}', L(c.nom)))}</h3><p>${esc(t('{0} de {1} intervenciones ayudaron de verdad. Los indicadores son orientativos: no son una nota.', b, pasos.length))}</p></div>${medidas(g)}</div>
@@ -2901,36 +3036,48 @@ function pintaFin(box, j, c, g) {
     <div class="actions">${btn(t('Probar otro camino'), `data-a="caso" data-v="${c.id}"`, 'btn-primary', 'refresh')}${btn(t('Elegir otra persona'), 'data-a="salir"')}${btn(t('Descargar en Word'), 'data-a="entWord"', 'btn-word', 'doc')}</div></div>`;
   $('refl').oninput = e => { S.hist[c.id].nota = e.target.value; guarda(); };
 }
-ACC.caso = v => { S.juego = {id: v, log: [], ver: false}; guarda(); pintaEntrevista(); mira('entBox'); };
-ACC.dice = v => { const j = S.juego; j.log.push(+v); j.ver = true; guarda(); pintaEntrevista(); };
-ACC.sigue = () => { const j = S.juego; j.ver = false; const p = partida(j); if (p.n === null) { const h = S.hist[j.id] || {n: 0}; S.hist[j.id] = {...h, n: h.n + 1, g: p.g, log: j.log}; } guarda(); pintaEntrevista(); mira('entBox'); };
-ACC.salir = () => { S.juego = null; S.libre = null; guarda(); pintaEntrevista(); mira('entBox'); };
+ACC.caso = v => { callaVoz(); S.juego = {id: v, log: [], ver: false}; guarda(); pintaEntrevista(); mira('entBox'); habla(dichoAhora(), v); };
+ACC.dice = v => { callaVoz(); const j = S.juego; j.log.push(+v); j.ver = true; guarda(); pintaEntrevista(); };
+ACC.sigue = () => { const j = S.juego; j.ver = false; const p = partida(j); if (p.n === null) { const h = S.hist[j.id] || {n: 0}; S.hist[j.id] = {...h, n: h.n + 1, g: p.g, log: j.log}; } guarda(); pintaEntrevista(); mira('entBox'); const d = dichoAhora(); if (d) habla(d, j.id); };
+ACC.salir = () => { callaVoz(); S.juego = null; S.libre = null; guarda(); pintaEntrevista(); mira('entBox'); };
 ACC.entWord = async () => { const j = S.juego, c = casoDe(j.id); let n = c.ini; const m = j.log.map(k => { const nd = c.nodos[n], o = nd.ops[k]; n = o.n; return `**${L(c.nom)}:** ${L(nd.d)}\n\n**${t('Yo')}:** ${L(o.tx)}\n\n*${L(o.w)} (${cita(o.src)})*`; }).join('\n\n'); dl('entrevista.docx', await wordDeMarkdown(`${m}\n\n## ${t('Mi reflexión')}\n${S.hist[c.id]?.nota || '—'}`, {titulo: L(c.tit), subtitulo: L(c.per), pie: t('Persona ficticia. Ejercicio de práctica de {0}.', APP_NAME)})); };
 
 /* conversación libre con IA: la IA hace de persona acompañada; después propone comentarios y el código comprueba cada cita */
 const PRIN = {presupuesto: 'entender antes de corregir', escucha: 'escucha receptiva y preguntas sencillas', acompanada: 'respetar la libertad de decidir', desolacion: 'reconocer oscuridad e inquietud', reglas: 'no mudar lo decidido en desolación; mirar todo el curso de los pensamientos', contratransferencia: 'no alimentar la dependencia', abuso: 'no usar a Dios para imponerse', derivacion: 'orientar a un profesional sin diagnosticar'};
 function pintaLibre(box) {
-  const l = S.libre, c = casoDe(l.id), n = l.tu.filter(x => x.r === 'yo').length;
+  const l = S.libre, c = casoDe(l.id), porVoz = S.voz && !!SR, n = l.tu.filter(x => x.r === 'yo').length;
   box.innerHTML = `<div class="card es-chat"><div class="es-chc">${cara(c, [60, 60, 60, 60])}<div><h3>${esc(L(c.tit))}</h3><p class="help">${esc(t('Una IA interpreta a esta persona ficticia. Puede equivocarse. No escribas datos de personas reales.'))}</p></div></div>
-    <div class="es-hilo" id="hilo" role="log" aria-label="${esc(t('Conversación'))}" tabindex="0">${l.tu.map(x => `<p class="es-boc ${x.r === 'yo' ? 'yo' : ''}">${esc(x.tx)}</p>`).join('')}</div>
-    ${l.fb ? '' : `<div class="field"><label for="lTx">${esc(t('Tu intervención'))}</label><textarea id="lTx" rows="3" maxlength="900"></textarea></div>`}
-    <div class="actions">${l.fb ? btn(t('Empezar de nuevo'), `data-a="libre" data-v="${c.id}"`, 'btn-primary', 'refresh') : btn(t('Decírselo'), 'data-a="envia"', 'btn-primary', 'chat') + (n >= 3 ? btn(t('Terminar y revisar'), 'data-a="revisa"', 'btn-ghost', 'eye') : '')}${btn(t('Salir'), 'data-a="salir"')}</div><p class="help" id="lEst" role="status">${!l.fb && n < 3 ? esc(t('Podrás revisar la conversación después de tres intervenciones tuyas.')) : ''}</p></div>
+    ${l.fb ? '' : porVoz ? micHtml('hablaLibre') : `<div class="field"><label for="lTx">${esc(t('Tu intervención'))}</label><textarea id="lTx" rows="3" maxlength="900">${esc(l.bor || '')}</textarea></div>`}
+    ${!l.fb && porVoz && l.bor ? `<p class="es-boc yo">${esc(l.bor)}</p>` : ''}
+    <div class="actions">${l.fb ? btn(t('Empezar de nuevo'), `data-a="libre" data-v="${c.id}"`, 'btn-primary', 'refresh') : (porVoz ? (l.bor ? btn(t('Enviar otra vez'), 'data-a="reenvia"', 'btn-primary') : '') : btn(t('Decírselo'), 'data-a="envia"', 'btn-primary', 'chat')) + btn(t('Volver a oír'), 'data-a="oirLibre"', 'btn-ghost', 'volume') + (n >= 3 ? btn(t('Terminar y revisar'), 'data-a="revisa"', 'btn-ghost', 'eye') : '')}${!l.fb && SR ? btn(porVoz ? t('Prefiero escribir') : t('Prefiero hablar'), 'data-a="modoVoz"') : ''}${btn(t('Salir'), 'data-a="salir"')}</div><p class="help" id="lEst" role="status">${!l.fb && n < 3 ? esc(t('Podrás revisar la conversación después de tres intervenciones tuyas.')) : ''}</p>
+    ${!SR && !l.fb ? `<p class="help">${esc(t('Tu navegador no transcribe la voz. Prueba con Chrome, Edge o Safari, o escribe.'))}</p>` : porVoz && !l.fb ? avisoVoz() : ''}${l.fb ? '' : hablaHtml()}
+    <details class="es-trans" id="trans" ${S.trans || !porVoz || l.fb ? 'open' : ''}><summary>${esc(t('Transcripción'))}</summary><div class="es-hilo" id="hilo" role="log" aria-label="${esc(t('Conversación'))}" tabindex="0">${l.tu.map(x => `<p class="es-boc ${x.r === 'yo' ? 'yo' : ''}">${esc(x.tx)}</p>`).join('')}</div></details></div>
     ${l.fb ? `<div class="card"><h3>${esc(t('Revisión de tu conversación'))}</h3><p class="help">${esc(t('Propuesta de la IA, sin nota. El código ha comprobado que cada cita aparece en lo que escribiste y ha descartado {0}. Contrástala con tu profesorado.', l.fb.desc))}</p>${['ayudo', 'probar'].map(k => `<p class="es-cap">${esc(t(k === 'ayudo' ? 'Lo que ayudó' : 'Lo que puedes probar'))}</p>${l.fb[k].map(x => `<div class="es-fb ${k === 'ayudo' ? 'ok' : 'med'}"><blockquote>«${esc(x.cita)}»</blockquote><p>${esc(x.texto)}</p><p class="es-de">${esc(t('Para contrastar:'))} ${esc(L(TERMINOS.find(y => y.id === x.principio).g))} · ${citaHtml(TERMINOS.find(y => y.id === x.principio).src)}</p></div>`).join('') || `<p class="empty">${esc(t('Nada con una cita comprobada.'))}</p>`}`).join('')}</div>` : ''}`;
-  const h = $('hilo'); h.scrollTop = h.scrollHeight;
+  const h = $('hilo'); h.scrollTop = h.scrollHeight; enlazaHabla(); pintaMic();
+  $('trans').querySelector('summary').onclick = () => { S.trans = !$('trans').open; guarda(); };
 }
-ACC.libre = v => { if (!pideClave()) return; const c = casoDe(v); S.juego = null; S.libre = {id: v, tu: [{r: 'ella', tx: L(c.nodos[c.ini].d)}], fb: null}; guarda(); pintaEntrevista(); mira('entBox'); };
+ACC.libre = v => { if (!pideClave()) return; callaVoz(); const c = casoDe(v); S.juego = null; S.libre = {id: v, tu: [{r: 'ella', tx: L(c.nodos[c.ini].d)}], fb: null}; guarda(); pintaEntrevista(); mira('entBox'); diceElla(); };
+/* si no puede sonar, se abre la transcripción para que nadie se quede sin respuesta */
+const diceElla = (forzar = false) => { const l = S.libre, u = l.tu.filter(x => x.r === 'ella').at(-1); if (!habla(u.tx, l.id, forzar)) $('trans').open = true; };
+ACC.oirLibre = () => diceElla(true);
+ACC.modoVoz = () => { callaVoz(); S.voz = !S.voz; guarda(); pintaEntrevista(); };
+ACC.hablaLibre = () => { if (!ocupado) oye(tx => dile(tx)); };
+ACC.reenvia = () => dile(S.libre.bor);
 const hiloTx = l => l.tu.map(x => `${x.r === 'yo' ? 'ACOMPAÑANTE' : 'PERSONA'}: ${x.tx}`).join('\n');
-async function conIA(fn, txt, masks) { if (ocupado || !pideClave() || !(await pideEnvio(txt, masks))) return; ocupado = true; $('lEst').innerHTML = '<span class="spin"></span> ' + esc(t('Un momento…')); $$('#entBox .actions button').forEach(b => { b.disabled = true; }); try { await fn(); await guardaYa(); if (step === 3) pintaEntrevista(); } catch (e) { if (step === 3) { pintaEntrevista(); $('lEst').textContent = e.message; } toast(e.message, 7000); } finally { ocupado = false; } }
-ACC.envia = async () => {
-  const tx = $('lTx').value.trim(), l = S.libre; if (!tx) return toast(t('Escribe tu intervención')); const c = casoDe(l.id), {t: limpio, n} = scrub(tx);
-  await conIA(async () => {
+async function conIA(fn, txt, masks) { if (ocupado || !pideClave() || !(await pideEnvio(txt, masks))) return false; ocupado = true; $('lEst').innerHTML = '<span class="spin"></span> ' + esc(t('Un momento…')); $$('#entBox .actions button').forEach(b => { b.disabled = true; }); pintaMic(); try { await fn(); await guardaYa(); if (step === 3) pintaEntrevista(); } catch (e) { if (step === 3) { pintaEntrevista(); $('lEst').textContent = e.message; } toast(e.message, 7000); } finally { ocupado = false; pintaMic(); } }
+ACC.envia = () => { const tx = $('lTx').value.trim(); if (!tx) return toast(t('Escribe tu intervención')); return dile(tx); };
+async function dile(tx) {
+  const l = S.libre, n0 = l.tu.length; l.bor = tx; guarda(); const c = casoDe(l.id), {t: limpio, n} = scrub(tx);
+  const enviado = await conIA(async () => {
     const sis = `Interpretas a una persona FICTICIA en un ejercicio universitario de acompañamiento espiritual cristiano. Personaje: ${c.per[0]} Empezó diciendo: «${c.nodos[c.ini].d[0]}».
 Responde SOLO como el personaje, en 1-3 frases, con naturalidad y coherencia. Reacciona de forma creíble: si te escuchan, te abres; si te juzgan, te cierras; si deciden por ti, dudas o te apoyas demasiado en ellos. No des clases, no evalúes, no salgas del papel, no describas autolesiones ni violencia. Si el acompañante propone ayuda profesional, puedes aceptarla con tus dudas.
+Tu respuesta se oirá en voz alta: escribe solo lo que dices, sin comillas, acotaciones ni emojis. Lo que te dicen puede venir de una transcripción de voz con errores: interpreta la intención y, si no se entiende, pide que te lo repitan.
 ${INSTR_IDIOMA()}`;
     const m = [{role: 'system', content: sis}, ...l.tu.map(x => ({role: x.r === 'yo' ? 'user' : 'assistant', content: x.tx})), {role: 'user', content: limpio}];
-    const r = (await llm(m, {max: 1500})).trim(); if (!r) throw new Error(t('La IA no respondió. Inténtalo de nuevo.')); l.tu.push({r: 'yo', tx: limpio}, {r: 'ella', tx: r});
+    const r = (await llm(m, {max: 1500})).trim().replace(new RegExp('^' + L(c.nom) + '\\s*:\\s*', 'i'), '').replace(/^["«“]+|["»”]+$/g, '').trim(); if (!r) throw new Error(t('La IA no respondió. Inténtalo de nuevo.')); l.tu.push({r: 'yo', tx: limpio}, {r: 'ella', tx: r}); l.bor = '';
   }, limpio, n);
-};
+  if (S.libre === l && step === 3) { if (l.tu.length > n0) diceElla(); else if (enviado === false) pintaEntrevista(); }
+}
 /* solo pasa lo que lleva cita literal de la persona estudiante y un principio de la lista */
 function filtraRevision(raw, l) {
   const mio = l.tu.filter(x => x.r === 'yo').map(x => x.tx); let desc = 0;
@@ -2938,9 +3085,10 @@ function filtraRevision(raw, l) {
   const ayudo = f(raw.ayudo), probar = f(raw.probar); return {ayudo, probar, desc};
 }
 ACC.revisa = async () => {
+  callaVoz();
   const l = S.libre, p = `Revisa este ejercicio de acompañamiento espiritual con una persona ficticia. Devuelve SOLO este JSON:
 {"ayudo":[{"cita":"frase LITERAL del ACOMPAÑANTE","texto":"por qué ayudó, 1-2 frases","principio":"id"}],"probar":[{"cita":"frase LITERAL del ACOMPAÑANTE","texto":"qué podría probar, con una formulación alternativa","principio":"id"}]}
-De 1 a 3 elementos en cada lista. No pongas nota, puntuación ni porcentaje. No atribuyas nada a autores. Los id de principio permitidos son: ${Object.entries(PRIN).map(([k, v]) => `${k} (${v})`).join('; ')}.
+Lo que dijo el acompañante puede ser una transcripción de voz: no comentes erratas ni puntuación. De 1 a 3 elementos en cada lista. No pongas nota, puntuación ni porcentaje. No atribuyas nada a autores. Los id de principio permitidos son: ${Object.entries(PRIN).map(([k, v]) => `${k} (${v})`).join('; ')}.
 ${INSTR_IDIOMA()}
 
 CONVERSACIÓN:
@@ -3020,7 +3168,7 @@ function pintaProg() {
   $('otrBox').innerHTML = `<ul class="es-res"><li>${esc(t('{0} términos terminados', hechosGlo()))}</li><li>${esc(t('{0} de {1} situaciones', hechosDis(), totDis))}</li><li>${esc(t('{0} de {1} casos', Object.keys(S.hist).length, CASOS.length))}</li></ul>`;
   $('expHelp').textContent = t('El fichero lleva el seudónimo {0}, tus respuestas y sus fechas. No incluye tu nombre, tu glosario ni tus conversaciones.', S.seud);
 }
-ACC.exporta = () => { if (!S.ev.length) return toast(t('Aún no has respondido preguntas')); dl(`progreso_${S.seud}.json`, JSON.stringify({formato: 'forja-practica/1', app: APP_NAME, version: '2.0.0', seudonimo: S.seud, exportado: new Date().toISOString(), diccionario: {t: 'fecha de la respuesta (ms, UTC)', item: 'pregunta', ok: 'acierto', op: 'opción elegida (0 = correcta)', conf: 'confianza: 0 dudo, 1 creo que sí, 2 lo sé'}, ev: S.ev}, null, 1), 'application/json'); };
+ACC.exporta = () => { if (!S.ev.length) return toast(t('Aún no has respondido preguntas')); dl(`progreso_${S.seud}.json`, JSON.stringify({formato: 'forja-practica/1', app: APP_NAME, version: '2.1.0', seudonimo: S.seud, exportado: new Date().toISOString(), diccionario: {t: 'fecha de la respuesta (ms, UTC)', item: 'pregunta', ok: 'acierto', op: 'opción elegida (0 = correcta)', conf: 'confianza: 0 dudo, 1 creo que sí, 2 lo sé'}, ev: S.ev}, null, 1), 'application/json'); };
 ACC.borra = async () => { if (!confirm(t('¿Borrar todo tu trabajo de este navegador? No se puede deshacer.'))) return; S = VACIO(); await guardaYa(); go(0); };
 
 /* ── 7 · profesorado ── */

@@ -9,11 +9,21 @@ async def reply(prov, system, user, info):
         return ('j', {'ayudo': [{'cita': 'Cuénteme cómo está', 'texto': 'Abre el relato.', 'principio': 'escucha'}, {'cita': 'frase que nunca se dijo aquí', 'texto': 'Inventada.', 'principio': 'escucha'}],
                       'probar': [{'cita': 'Cuénteme cómo está', 'texto': 'Merece un 9/10.', 'principio': 'escucha'}, {'cita': 'Cuénteme cómo está', 'texto': 'Principio inventado.', 'principio': 'otro'}]})
     return ('t', 'Estoy cansada, pero me alegra que pregunte.')
+# navegador simulado: el reconocimiento «oye» window.__dicho y la síntesis anota lo que diría
+MOCK = '''
+window.__hablado=[];window.__voces=[{lang:'es-ES',name:'es'},{lang:'en-GB',name:'en'},{lang:'pt-PT',name:'pt'}];window.__recs=0;
+class SRm{start(){window.__recs++;window.__lang=this.lang;this._t=setTimeout(()=>{if(window.__err){this.onerror&&this.onerror({error:window.__err});this.onend&&this.onend();return}
+ const x=window.__dicho||'';if(x){const p=[{transcript:x.slice(0,8)}];p.isFinal=false;this.onresult&&this.onresult({resultIndex:0,results:[p]});const f=[{transcript:x}];f.isFinal=true;this.onresult&&this.onresult({resultIndex:0,results:[f]})}
+ this.onend&&this.onend()},window.__ms||60)}stop(){clearTimeout(this._t);this.onend&&this.onend()}abort(){clearTimeout(this._t);window.__abort=(window.__abort||0)+1}}
+window.SpeechRecognition=window.webkitSpeechRecognition=SRm;
+window.SpeechSynthesisUtterance=function(t){this.text=t};
+Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{cancel(){window.__cancel=(window.__cancel||0)+1},getVoices(){return window.__voces},speak(u){window.__hablado.push({t:u.text,l:u.lang,p:u.pitch})}}});
+'''
 async def main():
     ok = True
     def check(n, c, extra=''):
         nonlocal ok; ok &= bool(c); print('✓' if c else '✕', n, extra if not c else '')
-    async with Harness(ROOT/'index.html', reply) as h:
+    async with Harness(ROOT/'index.html', reply, init_scripts=[MOCK]) as h:
         p = h.page; txt = lambda s: p.inner_text(s)
         check('CSP bloquea otros orígenes', await h.csp_bloquea())
         check('sin huecos de traducción', await h.faltan_traducciones() == [], str(await h.faltan_traducciones()))
@@ -59,7 +69,28 @@ async def main():
         await juega('lucia', 2); bien = await p.evaluate("S.hist.lucia.g.join()"); check('buen camino: indicadores altos y sin alternativas', min(map(int, bien.split(','))) > 65 and await p.locator('.es-alt').count() == 0, bien)
         await p.click('[data-a=salir]'); await juega('mateo', 2); await p.click('[data-a=salir]'); await juega('rosa', 0); await p.click('[data-a=salir]')
         # IA
-        await p.evaluate("localStorage.setItem('ia_openai_key','sk-test')"); await p.click('[data-a=libre][data-v=rosa]')
+        await p.evaluate("localStorage.setItem('ia_openai_key','sk-test')"); 
+        # voz: entrevista guiada
+        U = lambda: p.evaluate("window.__hablado.at(-1)")
+        mal = await p.evaluate('''(()=>{const o=[];for(const l of ['es','en','pt','eu'])for(const c of CASOS)for(const [k,n] of Object.entries(c.nodos)){const T=n.ops.map(x=>x.tx[IDX[l]]);T.forEach((x,i)=>{if(cualDice(x,T)!==i)o.push(l+c.id+k+i)});if(cualDice('hola buenas tardes',T)!==-1)o.push('falso '+l+c.id+k)}return o})()'''); check('por voz se reconoce cada respuesta en los 4 idiomas', not mal, str(mal))
+        await p.click('[data-a=caso][data-v=mateo]'); u = await U(); check('la persona empieza hablando, con voz y tono', 'seminario' in u['t'] and u['l'] == 'es-ES' and u['p'] < 1, str(u))
+        await p.evaluate("window.__dicho='qué se mueve dentro de ti cuando te imaginas cada camino'"); await p.click('#btnMic'); await h.esp("S.juego.ver"); check('respuesta dicha con otras palabras parecidas: la reconoce', await p.evaluate("S.juego.log.join()") == '0'); await h.shot(SH/'voz_guiada.png')
+        await p.click('[data-a=sigue]'); check('al seguir, la persona habla de nuevo', 'paz' in (await U())['t'])
+        await p.evaluate("window.__dicho='no tengo ni idea'"); await p.click('#btnMic'); await p.wait_for_timeout(200); check('si no está claro, no elige y lo dice', await p.evaluate("S.juego.log.length") == 1 and 'no sé cuál' in await txt('#vEst')); await p.click('[data-a=salir]')
+        # voz: conversación libre
+        await p.click('[data-a=libre][data-v=rosa]'); check('voz por defecto: micrófono, sin cuadro de texto y transcripción plegada', await p.locator('#btnMic').count() == 1 and await p.locator('#lTx').count() == 0 and not await p.locator('#hilo').is_visible()); check('Rosa saluda en voz alta', 'marido' in (await U())['t'])
+        await p.evaluate("window.__dicho='Siento mucho su pérdida, escríbame a ana@correo.es';window.__ms=500"); await p.click('#btnMic'); await p.wait_for_timeout(100); check('micro activo y visible', await p.get_attribute('#btnMic', 'aria-pressed') == 'true'); await h.shot(SH/'voz_escucha.png'); await p.wait_for_selector('#mEnvio.on'); await p.click('#envioNo'); await p.wait_for_timeout(100); check('si no acepta el envío, no se pierde lo dicho', 'Siento mucho' in await txt('.es-chat .es-boc.yo') and not h.seen)
+        await p.click('[data-a=reenvia]'); await p.wait_for_selector('#mEnvio.on'); await p.check('#envioOk'); await p.click('#envioSi'); await h.esp("S.libre.tu.length===3 && !ocupado"); await p.wait_for_timeout(100)
+        check('responde en voz alta sin pulsar nada más', (await U())['t'].startswith('Estoy cansada')); check('lo dicho por voz también se enmascara', 'ana@correo.es' not in json.dumps(h.seen)); await p.evaluate("window.__ms=60"); await h.shot(SH/'voz_libre.png')
+        for m in ('Cuénteme cómo está siendo este tiempo', 'Tómese el tiempo que necesite'):
+            k = await p.evaluate("S.libre.tu.length"); await p.evaluate(f"window.__dicho={json.dumps(m)}"); await p.click('#btnMic'); await h.esp(f"S.libre.tu.length==={k+2} && !ocupado"); await p.wait_for_timeout(80)
+        await p.click('[data-a=revisa]'); await h.esp("S.libre.fb"); check('la revisión cita lo que dijiste por voz', len(await p.evaluate("S.libre.fb.ayudo")) == 1); await p.click('[data-a=libre][data-v=rosa]')
+        for er, tx in (('not-allowed', 'permiso'), ('no-speech', 'No se ha oído'), ('network', 'conexión'), ('language-not-supported', 'idioma')):
+            await p.evaluate(f"window.__err='{er}'"); await p.click('#btnMic'); await p.wait_for_timeout(160); check('error de voz explicado: ' + er, tx in await txt('#vEst'))
+        await p.evaluate("window.__err=null;window.__ms=5000"); a0 = await p.evaluate("window.__abort||0"); await p.click('#btnMic'); await p.evaluate("go(4)"); check('cambiar de pantalla apaga el micro', await p.evaluate("window.__abort") == a0 + 1 and await p.evaluate("!escuchando")); await p.evaluate("window.__ms=60;go(3)")
+        await p.uncheck('#chkHabla'); nh = await p.evaluate("window.__hablado.length"); await p.evaluate("window.__dicho='Hola Rosa'"); await p.click('#btnMic'); await h.esp("S.libre.tu.length===3 && !ocupado"); await p.wait_for_timeout(100); check('voz desactivada: no suena y se abre la transcripción', await p.evaluate("window.__hablado.length") == nh and await p.locator('#hilo').is_visible()); await p.check('#chkHabla')
+        await h.idioma('eu'); await p.click('[data-a=oirLibre]'); await p.wait_for_timeout(100); check('euskera sin voz instalada: no habla con otra lengua y enseña el texto', await p.evaluate("window.__hablado.length") == nh and await p.locator('#hilo').is_visible()); await p.evaluate("window.__dicho=''"); await p.click('#btnMic'); await p.wait_for_timeout(150); check('escucha en el idioma elegido', await p.evaluate("window.__lang") == 'eu-ES'); await h.idioma('es')
+        h.seen.clear(); await p.evaluate("ENVIO_OK=false;ACC.libre('rosa')"); await p.click('[data-a=modoVoz]'); check('se puede escribir si se prefiere', await p.locator('#lTx').count() == 1)
         for i, m in enumerate(['Cuénteme cómo está, me llamo Ana ana@correo.es', 'La escucho con calma', 'Tómese su tiempo']):
             await p.fill('#lTx', m); await p.click('[data-a=envia]')
             if i == 0: await p.wait_for_selector('#mEnvio.on'); check('aviso previo con muestra', 'Cuénteme' in await txt('#envioTxt')); await p.check('#envioOk'); await p.click('#envioSi')

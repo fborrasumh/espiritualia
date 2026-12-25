@@ -31,6 +31,7 @@
     "casos.js",
     "banco.js",
     "motor.js",
+    "voz.js",
     "ui.js"
   ],
   "i18n": {
