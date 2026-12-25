@@ -44,16 +44,19 @@ async def main():
         import docx; tx = '\n'.join(q.text for q in docx.Document('/tmp/g.docx').paragraphs); check('Word del glosario', 'Acompañante espiritual' in tx and 'sirve en' in tx)
         # discernir: todas bien y todas mal
         await p.evaluate("go(2)")
-        for i in range(8):
+        for i in range(await p.evaluate('RELATOS.length')):
             r = await p.evaluate(f"RELATOS[{i}]"); await p.click(f'.es-puntos [data-v="{i}"]'); await p.click(f'[data-a=clase][data-v={r["c"]}]'); await p.click(f'[data-a=regla][data-v="{r["r"]}"]')
-        check('8 relatos acertados', await p.locator('.es-puntos .ok').count() == 8); await h.shot(SH/'relatos.png')
+        check('16 relatos acertados', await p.locator('.es-puntos .ok').count() == 16); await h.shot(SH/'relatos.png')
         await p.click('[data-a=tab][data-v="1"]'); await p.click('[data-a=giro][data-v="4"]'); check('línea: señala el giro correcto', await p.locator('.es-linea li.giro').count() == 1 and 'paso 3' in await txt('#disBox')); await h.shot(SH/'linea.png')
         await p.click('[data-a=otra]'); await p.click('[data-a=giro][data-v="2"]'); check('línea: repetir y acertar', await p.locator('.es-puntos .ok').count() == 1)
         await p.click('#disTabs [data-v="2"]')
-        for i in range(8): await p.click(f'.es-puntos [data-v="{i}"]'); await p.click(f'[data-a=alerta][data-v={await p.evaluate(f"ALERTAS[{i}].v")}]')
-        check('8 alertas acertadas', await p.locator('.es-puntos .ok').count() == 8)
+        for i in range(16): await p.click(f'.es-puntos [data-v="{i}"]'); await p.click(f'[data-a=alerta][data-v={await p.evaluate(f"ALERTAS[{i}].v")}]')
+        check('16 alertas acertadas', await p.locator('.es-puntos .ok').count() == 16)
         # entrevistas: todos los caminos terminan
         check('todos los caminos llegan al final', await p.evaluate("""CASOS.every(c=>{const v=(n,k)=>k>8?false:n===null?true:c.nodos[n].ops.every(o=>v(o.n,k+1));return v(c.ini,0)})"""))
+        check('8 casos con datos completos', await p.evaluate("CASOS.length===8&&new Set(CASOS.map(c=>c.id)).size===8&&CASOS.every(c=>/^[fm]$/.test(c.voz)&&/^#/.test(c.color)&&RAS.some(r=>r.id===c.ra))"))
+        check('las reglas ofrecidas existen y no se repiten', await p.evaluate("RELATOS.every(r=>r.o.includes(r.r)&&new Set(r.o).size===3&&r.o.every(k=>REGLAS[k]))"))
+        check('hacerlo todo bien deja indicadores altos; todo mal, bajos', await p.evaluate("CASOS.every(c=>{const j=q=>{const l=[];let n=c.ini;while(n!==null){const o=c.nodos[n].ops,k=Math.max(0,o.findIndex(x=>x.q===q));l.push(k);n=o[k].n}return partida({id:c.id,log:l}).g};return Math.min(...j(2))>65&&j(0)[1]<40})"))
         check('cada nodo tiene una respuesta acertada', await p.evaluate("CASOS.every(c=>Object.values(c.nodos).every(n=>n.ops.filter(o=>o.q===2).length===1))"))
         await p.evaluate("go(3)"); await h.shot(SH/'casos.png')
         async def juega(c, modo):
@@ -118,7 +121,7 @@ async def main():
         check('motor determinista', await p.evaluate("JSON.stringify(siguiente(CURR,S.ev,1e12))===JSON.stringify(siguiente(CURR,S.ev,1e12))"))
         await p.evaluate("go(6)"); await h.descarga('[data-a=exporta]', '/tmp/p.json'); j = json.load(open('/tmp/p.json')); check('exportación sin nombre ni textos', len(j['ev']) == 12 and 'glo' not in j and 'prisa' not in json.dumps(j)); await h.shot(SH/'progreso.png')
         await p.evaluate("go(7)"); await p.set_input_files('#impFiles', '/tmp/p.json'); await p.wait_for_selector('#anaBox table'); await h.descarga('[data-a=xml]', '/tmp/m.xml'); await h.descarga('[data-a=gift]', '/tmp/g.txt'); await h.descarga('[data-a=hoja]', '/tmp/h.csv')
-        import xml.etree.ElementTree as E; check('Moodle XML: 18 preguntas', len(E.parse('/tmp/m.xml').findall('question')) == 19); hoja = open('/tmp/h.csv', encoding='utf-8-sig', newline='').read().count('\r\n'); check('hoja de validación completa', hoja == 20+8+3+8+await p.evaluate("CASOS.reduce((a,c)=>a+Object.values(c.nodos).reduce((x,n)=>x+n.ops.length,0),0)")+18, str(hoja))
+        import xml.etree.ElementTree as E; check('Moodle XML: 18 preguntas', len(E.parse('/tmp/m.xml').findall('question')) == 19); hoja = open('/tmp/h.csv', encoding='utf-8-sig', newline='').read().count('\r\n'); check('hoja de validación completa', hoja == 20+16+6+16+await p.evaluate("CASOS.reduce((a,c)=>a+Object.values(c.nodos).reduce((x,n)=>x+n.ops.length,0),0)")+18, str(hoja))
         # sin red, persistencia, idiomas
         await h.ctx.set_offline(True); await p.evaluate("go(5)"); n = await p.evaluate("S.ev.length"); await p.click('[data-a=elige]'); await p.click('[data-a=confia]'); await p.click('[data-a=comprueba]'); check('practica sin red', await p.evaluate("S.ev.length") == n + 1); await h.ctx.set_offline(False)
         await p.reload(); await p.wait_for_timeout(500); check('conserva todo al recargar', await p.evaluate("S.ev.length") == n + 1 and await p.evaluate("S.prop.length") == 1 and await p.evaluate("Object.keys(S.hist).length") == 3)

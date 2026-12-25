@@ -12,8 +12,8 @@ Laboratorio de práctica del Acompañamiento Espiritual. Aplicación web de un s
 
 - **Glosario**: 20 términos. El estudiante escribe su definición antes de ver la de la fuente, comprueba qué ideas le faltan y la mejora. Puede añadir términos propios con su referencia. Exporta a Word y CSV.
 - **Mapa de conceptos**: une los términos terminados con relaciones escritas por el estudiante. Se mueve con el ratón, el dedo o el teclado.
-- **Discernir**: 8 relatos para reconocer consolación, desolación o consuelo aparente y elegir la regla que ayuda; 3 líneas del pensamiento para encontrar el punto en que se tuercen; 8 situaciones para distinguir práctica sana, señal de alerta y necesidad de ayuda profesional.
-- **Entrevistas**: 3 personas ficticias que hablan en voz alta, con decisiones que cambian la conversación (se responde diciendo la respuesta o pulsándola) y cuatro indicadores (confianza, libertad, hondura y cuidado). Al final se revisa el recorrido con una alternativa y su fuente.
+- **Discernir**: 16 relatos para reconocer consolación, desolación o consuelo aparente y elegir la regla que ayuda; 6 líneas del pensamiento para encontrar el punto en que se tuercen; 16 situaciones para distinguir práctica sana, señal de alerta y necesidad de ayuda profesional.
+- **Entrevistas**: 8 personas ficticias que hablan en voz alta, con decisiones que cambian la conversación (se responde diciendo la respuesta o pulsándola) y cuatro indicadores (confianza, libertad, hondura y cuidado). Al final se revisa el recorrido con una alternativa y su fuente.
 - **Conversación libre por voz con IA** (opcional, clave propia): se pulsa el micrófono, se habla y, al callar, la persona contesta en voz alta. Hay transcripción y opción de escribir. La IA interpreta a la persona ficticia y después propone una revisión sin nota.
 - **Diseño** de la experiencia de acompañamiento, con autoevaluación según la rúbrica del sílabo.
 - **Práctica adaptativa**: 18 preguntas, 6 por resultado de aprendizaje, con modelo de Elo, olvido por tiempo, repaso de errores y confianza declarada.
@@ -59,7 +59,7 @@ ORCID: Dolores Margarita Alvarez Solano [0009-0007-5145-0887](https://orcid.org/
 
 ## Cómo citar
 
-Alvarez Solano, D. M. y Borrás Rocher, F. (2026). *EspiritualIA* (v2.1.0) [Software]. DOI: [10.5281/zenodo.25609965](https://doi.org/10.5281/zenodo.25609965)
+Alvarez Solano, D. M. y Borrás Rocher, F. (2026). *EspiritualIA* (v2.2.0) [Software]. DOI: [10.5281/zenodo.25609965](https://doi.org/10.5281/zenodo.25609965)
 
 ## Licencia
 

@@ -1,7 +1,6 @@
 /* ══ Voz. Mismo sistema que FamilIA (github.com/fborrasumh/familia): el navegador transcribe lo que dices, se envía al callar
    y la persona responde en voz alta con las voces del sistema. ══ */
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-const VOZ = {lucia: 'f', mateo: 'm', rosa: 'f'};
 let rec = null, escuchando = false;
 function habla(txt, id, forzar = false) {
   if ((!forzar && !S.habla) || !window.speechSynthesis) return false;
@@ -10,7 +9,7 @@ function habla(txt, id, forzar = false) {
     const loc = LOCALE[LANG], cod = v => (v.lang || '').replace('_', '-'), todas = speechSynthesis.getVoices(), vs = todas.filter(v => cod(v).toLowerCase().startsWith(LANG));
     if (todas.length && !vs.length) { toast(t('Tu dispositivo no tiene voz en este idioma. Lee la transcripción.'), 6000); return false; }
     const u = new SpeechSynthesisUtterance(txt), v = vs.find(v => cod(v) === loc) || vs[0]; u.lang = loc; if (v) u.voice = v;
-    u.pitch = VOZ[id] === 'f' ? 1.15 : .85; u.rate = 1;
+    u.pitch = casoDe(id).voz === 'f' ? 1.15 : .85; u.rate = 1;
     const marca = on => document.querySelector('#entBox .es-cara')?.classList.toggle('habla', on);
     u.onstart = () => marca(true); u.onend = u.onerror = () => marca(false);
     speechSynthesis.speak(u); return true;
